@@ -1,0 +1,40 @@
+agree    hdr-v1-minimal bytes=174 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V1 sigs=1 msg_len=110
+agree    hdr-v2-ed25519-minimal bytes=175 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V2 sigs=1 msg_len=110
+agree    hdr-v2-mldsa44-minimal bytes=3844 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V2 sigs=1 msg_len=110
+agree    hdr-v1-config-mask-0x1f bytes=200 lean=parse:ok sanitize:heapSizeInvalid | rust unsanitized=ok sanitized=ok version=V1 sigs=1 msg_len=136 [heap-size value check not enforced by transaction-view; enforced by runtime limits]
+agree    hdr-v2-config-mask-0x1c bytes=200 lean=parse:ok sanitize:heapSizeInvalid | rust unsanitized=ok sanitized=ok version=V2 sigs=1 msg_len=135 [heap-size value check not enforced by transaction-view; enforced by runtime limits]
+agree    hdr-empty bytes=0 lean=parse:error:empty sanitize:- | rust unsanitized=err sanitized=err -
+agree    hdr-legacy-first-byte-0x01 bytes=3 lean=parse:error:legacyOrV0 sanitize:- | rust unsanitized=err sanitized=err -
+agree    hdr-version-0x80 bytes=174 lean=parse:error:unknownVersion sanitize:- | rust unsanitized=err sanitized=err -
+agree    hdr-version-0x83 bytes=174 lean=parse:error:unknownVersion sanitize:- | rust unsanitized=err sanitized=err -
+agree    hdr-version-0xff bytes=175 lean=parse:error:unknownVersion sanitize:- | rust unsanitized=err sanitized=err -
+agree    hdr-v1-fee-payer-readonly bytes=174 lean=parse:ok sanitize:feePayerReadonly | rust unsanitized=ok sanitized=err version=V1 sigs=1 msg_len=110
+agree    hdr-v2-zero-required-signatures bytes=110 lean=parse:ok sanitize:zeroRequiredSignatures | rust unsanitized=ok sanitized=err version=V2 sigs=0 msg_len=110
+agree    hdr-v1-addresses-too-few bytes=300 lean=parse:ok sanitize:addressCountTooSmall | rust unsanitized=ok sanitized=err version=V1 sigs=2 msg_len=172
+agree    hdr-v1-13-signers bytes=1400 lean=parse:ok sanitize:tooManySignatures | rust unsanitized=ok sanitized=ok version=V1 sigs=13 msg_len=568 [12-signature cap not enforced by transaction-view; enforced by runtime limits]
+agree    hdr-v1-config-mask-bit0-only bytes=200 lean=parse:ok sanitize:configMaskInvalid | rust unsanitized=err sanitized=err - [config mask rejected at parse by Rust, at sanitize by Lean]
+agree    hdr-v2-config-mask-reserved-bit5 bytes=200 lean=parse:ok sanitize:configMaskInvalid | rust unsanitized=err sanitized=err - [config mask rejected at parse by Rust, at sanitize by Lean]
+agree    hdr-v1-truncated-prefix bytes=20 lean=parse:error:truncatedMessage sanitize:- | rust unsanitized=err sanitized=err -
+agree    hdr-v1-truncated-signature bytes=173 lean=parse:error:truncatedSignatures sanitize:- | rust unsanitized=err sanitized=err -
+agree    hdr-v1-trailing-byte bytes=175 lean=parse:error:trailingBytes sanitize:- | rust unsanitized=err sanitized=err -
+agree    hdr-v2-trailing-byte bytes=3845 lean=parse:error:trailingBytes sanitize:- | rust unsanitized=err sanitized=err -
+agree    hdr-v2-truncated-mldsa44 bytes=3843 lean=parse:error:truncatedSignatures sanitize:- | rust unsanitized=err sanitized=err -
+agree    hdr-v2-unknown-scheme-0x02 bytes=175 lean=parse:error:unknownScheme sanitize:- | rust unsanitized=err sanitized=err -
+agree    size-v1-8192 bytes=8192 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V1 sigs=1 msg_len=8128
+agree    size-v1-8193 bytes=8193 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V1 sigs=1 msg_len=8129
+agree    size-v1-12288 bytes=12288 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V1 sigs=1 msg_len=12224
+agree    size-v1-12289 bytes=12289 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V1 sigs=1 msg_len=12225
+agree    size-v2-8192 bytes=8192 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V2 sigs=1 msg_len=8127
+agree    size-v2-8193 bytes=8193 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V2 sigs=1 msg_len=8128
+agree    size-v2-12288 bytes=12288 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V2 sigs=1 msg_len=12223
+agree    size-v2-12289 bytes=12289 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V2 sigs=1 msg_len=12224
+agree    v2-mldsa44-1-message-8554 bytes=12288 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V2 sigs=1 msg_len=8554
+agree    v2-mldsa44-1-message-8555 bytes=12289 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V2 sigs=1 msg_len=8555
+agree    v2-mldsa44-1-signers-minimal bytes=3844 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V2 sigs=1 msg_len=110
+agree    v2-mldsa44-2-signers-minimal bytes=7610 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V2 sigs=2 msg_len=142
+agree    v2-mldsa44-3-signers-minimal bytes=11376 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V2 sigs=3 msg_len=174
+agree    v2-mldsa44-4-signers-minimal bytes=15142 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V2 sigs=4 msg_len=206
+agree    v2-mldsa44-2-signers-at-12288 bytes=12288 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V2 sigs=2 msg_len=4820
+agree    v2-mldsa44-3-signers-at-12288 bytes=12288 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V2 sigs=3 msg_len=1086
+agree    live-edgenet-slot-2118255-v2 bytes=4126 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V2 sigs=1 msg_len=392
+checked=39 agree=39 skipped_compact_u16=16

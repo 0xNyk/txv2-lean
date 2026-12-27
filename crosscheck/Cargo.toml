@@ -1,0 +1,39 @@
+[package]
+name = "txv2-crosscheck"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+agave-transaction-view = { path = ".deps/agave-sdk/transaction-view" }
+serde_json = "1"
+
+
+[patch.crates-io]
+solana-address = { path = ".deps/solana-sdk/address" }
+solana-atomic-u64 = { path = ".deps/solana-sdk/atomic-u64" }
+solana-bls-signatures = { path = ".deps/solana-sdk/bls-signatures" }
+solana-clock = { path = ".deps/solana-sdk/clock" }
+solana-define-syscall = { path = ".deps/solana-sdk/define-syscall" }
+solana-hash = { path = ".deps/solana-sdk/hash" }
+solana-instruction = { path = ".deps/solana-sdk/instruction" }
+solana-instruction-error = { path = ".deps/solana-sdk/instruction-error" }
+solana-keypair = { path = ".deps/solana-sdk/keypair" }
+solana-message = { path = ".deps/solana-sdk/message" }
+solana-ml-dsa-keypair = { path = ".deps/solana-sdk/ml-dsa-keypair" }
+solana-msg = { path = ".deps/solana-sdk/msg" }
+solana-packet = { path = ".deps/solana-sdk/packet" }
+solana-program-error = { path = ".deps/solana-sdk/program-error" }
+solana-pubkey = { path = ".deps/solana-sdk/pubkey" }
+solana-reward-info = { path = ".deps/solana-sdk/reward-info" }
+solana-sanitize = { path = ".deps/solana-sdk/sanitize" }
+solana-sdk-ids = { path = ".deps/solana-sdk/sdk-ids" }
+solana-sdk-macro = { path = ".deps/solana-sdk/sdk-macro" }
+solana-seed-phrase = { path = ".deps/solana-sdk/seed-phrase" }
+solana-short-vec = { path = ".deps/solana-sdk/short-vec" }
+solana-signature = { path = ".deps/solana-sdk/signature" }
+solana-signer = { path = ".deps/solana-sdk/signer" }
+solana-svm-transaction = { path = ".deps/solana-sdk/svm-transaction" }
+solana-system-interface = { path = ".deps/solana-sdk/system-interface" }
+solana-transaction = { path = ".deps/solana-sdk/transaction" }
+solana-transaction-error = { path = ".deps/solana-sdk/transaction-error" }
+solana-typed-signature = { path = ".deps/solana-sdk/typed-signature" }

@@ -1,0 +1,219 @@
+txv2-lean verification log
+updated: 2026-12-27 08:15 CET
+toolchain: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+== lake clean && lake build ==
+✔ [2/20] Built TxV2Lean.Format (7.0s)
+✔ [4/20] Built TxV2Lean.Simd0792 (497ms)
+✔ [6/20] Built TxV2Lean.Simd0792:c.o (193ms)
+✔ [7/20] Built TxV2Lean.Simd0791 (768ms)
+✔ [9/20] Built TxV2Lean.Simd0791:c.o (129ms)
+✔ [10/20] Built TxV2Lean.Format:c.o (1.8s)
+✔ [11/20] Built TxV2Lean.Vectors (2.0s)
+✔ [13/20] Built TxV2Lean (298ms)
+✔ [16/20] Built Main (301ms)
+✔ [18/20] Built Main:c.o (57ms)
+✔ [19/20] Built TxV2Lean.Vectors:c.o (1.0s)
+✔ [20/20] Built «txv2-vectors»:exe (1.3s)
+Build completed successfully (20 jobs).
+warning count: 0
+lake build exit: 0
+
+== lake exe txv2-vectors ==
+wrote vectors/conformance.json: 55 vectors
+  header: 22
+  size-boundary: 10
+  mldsa44-signer-count: 6
+  compact-u16: 16
+  live-fixture: 1
+ok   hdr-v1-minimal bytes=174 inactive=accept active=accept
+ok   hdr-v2-ed25519-minimal bytes=175 inactive=accept active=accept
+ok   hdr-v2-mldsa44-minimal bytes=3844 inactive=accept active=accept
+ok   hdr-v1-config-mask-0x1f bytes=200 inactive=reject:sanitize:heapSizeInvalid active=reject:sanitize:heapSizeInvalid
+ok   hdr-v2-config-mask-0x1c bytes=200 inactive=reject:sanitize:heapSizeInvalid active=reject:sanitize:heapSizeInvalid
+ok   hdr-empty bytes=0 inactive=reject:parse:empty active=reject:parse:empty
+ok   hdr-legacy-first-byte-0x01 bytes=3 inactive=reject:parse:legacyOrV0 active=reject:parse:legacyOrV0
+ok   hdr-version-0x80 bytes=174 inactive=reject:parse:unknownVersion active=reject:parse:unknownVersion
+ok   hdr-version-0x83 bytes=174 inactive=reject:parse:unknownVersion active=reject:parse:unknownVersion
+ok   hdr-version-0xff bytes=175 inactive=reject:parse:unknownVersion active=reject:parse:unknownVersion
+ok   hdr-v1-fee-payer-readonly bytes=174 inactive=reject:sanitize:feePayerReadonly active=reject:sanitize:feePayerReadonly
+ok   hdr-v2-zero-required-signatures bytes=110 inactive=reject:sanitize:zeroRequiredSignatures active=reject:sanitize:zeroRequiredSignatures
+ok   hdr-v1-addresses-too-few bytes=300 inactive=reject:sanitize:addressCountTooSmall active=reject:sanitize:addressCountTooSmall
+ok   hdr-v1-13-signers bytes=1400 inactive=reject:sanitize:tooManySignatures active=reject:sanitize:tooManySignatures
+ok   hdr-v1-config-mask-bit0-only bytes=200 inactive=reject:sanitize:configMaskInvalid active=reject:sanitize:configMaskInvalid
+ok   hdr-v2-config-mask-reserved-bit5 bytes=200 inactive=reject:sanitize:configMaskInvalid active=reject:sanitize:configMaskInvalid
+ok   hdr-v1-truncated-prefix bytes=20 inactive=reject:parse:truncatedMessage active=reject:parse:truncatedMessage
+ok   hdr-v1-truncated-signature bytes=173 inactive=reject:parse:truncatedSignatures active=reject:parse:truncatedSignatures
+ok   hdr-v1-trailing-byte bytes=175 inactive=reject:parse:trailingBytes active=reject:parse:trailingBytes
+ok   hdr-v2-trailing-byte bytes=3845 inactive=reject:parse:trailingBytes active=reject:parse:trailingBytes
+ok   hdr-v2-truncated-mldsa44 bytes=3843 inactive=reject:parse:truncatedSignatures active=reject:parse:truncatedSignatures
+ok   hdr-v2-unknown-scheme-0x02 bytes=175 inactive=reject:parse:unknownScheme active=reject:parse:unknownScheme
+ok   size-v1-8192 bytes=8192 inactive=accept active=accept
+ok   size-v1-8193 bytes=8193 inactive=reject:size active=accept
+ok   size-v1-12288 bytes=12288 inactive=reject:size active=accept
+ok   size-v1-12289 bytes=12289 inactive=reject:size active=reject:size
+ok   size-v2-8192 bytes=8192 inactive=accept active=accept
+ok   size-v2-8193 bytes=8193 inactive=reject:size active=accept
+ok   size-v2-12288 bytes=12288 inactive=reject:size active=accept
+ok   size-v2-12289 bytes=12289 inactive=reject:size active=reject:size
+ok   v2-mldsa44-1-message-8554 bytes=12288 inactive=reject:size active=accept
+ok   v2-mldsa44-1-message-8555 bytes=12289 inactive=reject:size active=reject:size
+ok   v2-mldsa44-1-signers-minimal bytes=3844 inactive=accept active=accept
+ok   v2-mldsa44-2-signers-minimal bytes=7610 inactive=accept active=accept
+ok   v2-mldsa44-3-signers-minimal bytes=11376 inactive=reject:size active=accept
+ok   v2-mldsa44-4-signers-minimal bytes=15142 inactive=reject:size active=reject:size
+ok   v2-mldsa44-2-signers-at-12288 bytes=12288 inactive=reject:size active=accept
+ok   v2-mldsa44-3-signers-at-12288 bytes=12288 inactive=reject:size active=accept
+ok   compact-u16-ok-0 bytes=1 compact ok value=0
+ok   compact-u16-ok-1 bytes=1 compact ok value=1
+ok   compact-u16-ok-127 bytes=1 compact ok value=127
+ok   compact-u16-ok-128 bytes=2 compact ok value=128
+ok   compact-u16-ok-16383 bytes=2 compact ok value=16383
+ok   compact-u16-ok-16384 bytes=3 compact ok value=16384
+ok   compact-u16-ok-65535 bytes=3 compact ok value=65535
+ok   compact-u16-bad-empty bytes=0 compact error truncated
+ok   compact-u16-bad-truncated-2 bytes=1 compact error truncated
+ok   compact-u16-bad-truncated-3 bytes=2 compact error truncated
+ok   compact-u16-bad-alias-2 bytes=2 compact error alias
+ok   compact-u16-bad-alias-3 bytes=3 compact error alias
+ok   compact-u16-bad-alias-127 bytes=2 compact error alias
+ok   compact-u16-bad-byte-three-continues bytes=3 compact error byteThreeContinues
+ok   compact-u16-bad-overflow bytes=3 compact error overflow
+ok   compact-u16-bad-overflow-max bytes=3 compact error overflow
+ok   live-edgenet-slot-2118255-v2 bytes=4126 inactive=accept active=accept
+all vectors match expected outcomes
+txv2-vectors exit: 0
+18cb42755738f6fda297b95df3323871d460c5d612ac66d4978722c2b9458420  vectors/conformance.json
+
+== #print axioms for every theorem (lake env lean Audit.lean) ==
+'TxV2Lean.readBytes_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TxV2Lean.readBytes_length' depends on axioms: [propext]
+'TxV2Lean.readBytes_split' depends on axioms: [propext]
+'TxV2Lean.u8_toNat_ofNat_of_lt' depends on axioms: [propext]
+'TxV2Lean.leVal_encU16LE' depends on axioms: [propext, Quot.sound]
+'TxV2Lean.leVal_encU32LE' depends on axioms: [propext, Quot.sound]
+'TxV2Lean.encU16LE_length' does not depend on any axioms
+'TxV2Lean.encU32LE_length' does not depend on any axioms
+'TxV2Lean.readU16LE_enc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TxV2Lean.readU32LE_enc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TxV2Lean.continues_of_lt' depends on axioms: [propext]
+'TxV2Lean.continues_add128' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TxV2Lean.mod128_add128' depends on axioms: [propext, Quot.sound]
+'TxV2Lean.encodeCompact_length_le' depends on axioms: [propext, Quot.sound]
+'TxV2Lean.compact_roundtrip_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TxV2Lean.compact_roundtrip_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TxV2Lean.compact_roundtrip_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TxV2Lean.compact_roundtrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TxV2Lean.ed25519_typed_len' does not depend on any axioms
+'TxV2Lean.mldsa44_typed_len' does not depend on any axioms
+'TxV2Lean.schemeOfByte_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TxV2Lean.encodeTypedSig_length' depends on axioms: [propext, Quot.sound]
+'TxV2Lean.decodeTypedSig_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TxV2Lean.decodeV1Sig_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TxV2Lean.decodeN_encode' depends on axioms: [propext]
+'TxV2Lean.decodeInstrHeader_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TxV2Lean.decodeN_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TxV2Lean.decodePayloads_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TxV2Lean.flatten_headers_length' depends on axioms: [propext, Quot.sound]
+'TxV2Lean.decodeMessage_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TxV2Lean.scanTyped_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TxV2Lean.decodeN_v1_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TxV2Lean.v1_high_bit' does not depend on any axioms
+'TxV2Lean.v2_high_bit' does not depend on any axioms
+'TxV2Lean.decode_encode_transaction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TxV2Lean.Simd0791.shared_limit' does not depend on any axioms
+'TxV2Lean.Simd0791.legacy_v0_unchanged' does not depend on any axioms
+'TxV2Lean.Simd0791.limit_increase_is_fifty_percent' does not depend on any axioms
+'TxV2Lean.Simd0791.conformance_8192' does not depend on any axioms
+'TxV2Lean.Simd0791.conformance_8193' does not depend on any axioms
+'TxV2Lean.Simd0791.conformance_12288' does not depend on any axioms
+'TxV2Lean.Simd0791.conformance_12289' does not depend on any axioms
+'TxV2Lean.Simd0791.conformance_legacy_v0' does not depend on any axioms
+'TxV2Lean.Simd0791.txSize_eq' depends on axioms: [propext]
+'TxV2Lean.Simd0791.mldsa44_typed_signature_bytes' does not depend on any axioms
+'TxV2Lean.Simd0791.ed25519_typed_signature_bytes' does not depend on any axioms
+'TxV2Lean.Simd0791.typed_signatures_length' depends on axioms: [propext, Quot.sound]
+'TxV2Lean.Simd0791.all_mldsa_length' depends on axioms: [propext, Quot.sound]
+'TxV2Lean.Simd0791.message_length_lower_bound' depends on axioms: [propext, Quot.sound]
+'TxV2Lean.Simd0791.v2_all_mldsa_size_lower_bound' depends on axioms: [propext, Quot.sound]
+'TxV2Lean.Simd0791.four_mldsa44_signatures_exceed_12288' does not depend on any axioms
+'TxV2Lean.Simd0791.four_mldsa44_signature_bytes' does not depend on any axioms
+'TxV2Lean.Simd0791.three_mldsa44_signatures_exceed_8192' does not depend on any axioms
+'TxV2Lean.Simd0791.three_mldsa44_signature_bytes' does not depend on any axioms
+'TxV2Lean.Simd0791.two_mldsa44_signature_bytes' does not depend on any axioms
+'TxV2Lean.Simd0791.no_v2_with_four_or_more_mldsa44_fits_12288' depends on axioms: [propext, Quot.sound]
+'TxV2Lean.Simd0791.no_v2_with_three_or_more_mldsa44_fits_8192' depends on axioms: [propext, Quot.sound]
+'TxV2Lean.Simd0791.min_sizes_1_2_3_4' does not depend on any axioms
+'TxV2Lean.Simd0791.min_size_lower_bound' depends on axioms: [propext, Quot.sound]
+'TxV2Lean.Simd0791.single_mldsa44_message_room' does not depend on any axioms
+'TxV2Lean.Simd0791.mldsa44_message_room_table' does not depend on any axioms
+'TxV2Lean.Simd0791.legacy_first_byte_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TxV2Lean.Simd0792.leaf_signature_len_ed25519' depends on axioms: [propext]
+'TxV2Lean.Simd0792.leaf_signature_len_mldsa44' depends on axioms: [propext]
+'TxV2Lean.Simd0792.new_leaf_preimage_is_33' does not depend on any axioms
+'TxV2Lean.Simd0792.old_leaf_preimage_ed25519' does not depend on any axioms
+'TxV2Lean.Simd0792.old_leaf_preimage_mldsa44' does not depend on any axioms
+'TxV2Lean.Simd0792.one_leaf_per_transaction' does not depend on any axioms
+'TxV2Lean.Simd0792.entry_leaf_count_after' depends on axioms: [propext, Quot.sound]
+'TxV2Lean.Simd0792.new_leaf_bytes_constant' does not depend on any axioms
+'TxV2Lean.Simd0792.new_leaf_input_is_message' does not depend on any axioms
+'TxV2Lean.Simd0792.transaction_is_message_then_signatures' does not depend on any axioms
+'TxV2Lean.Simd0792.new_leaf_input_ignores_signatures' does not depend on any axioms
+'TxV2Lean.Simd0792.sum_old_leaves' depends on axioms: [propext, Quot.sound]
+'TxV2Lean.Simd0792.leaf_byte_delta_eq' depends on axioms: [propext, Quot.sound]
+'TxV2Lean.Simd0792.leaf_byte_delta_uniform' depends on axioms: [propext, Quot.sound]
+'TxV2Lean.Simd0792.delta_ed25519' depends on axioms: [propext, Quot.sound]
+'TxV2Lean.Simd0792.delta_mldsa44' depends on axioms: [propext, Quot.sound]
+'TxV2Lean.Simd0792.reviewer_example_four_leaves_to_three' depends on axioms: [propext]
+axiom audit exit: 0
+theorems audited: 79; no axioms: 32; sorryAx: 0
+
+== Agave cross-check (agave-transaction-view 10.1.0 @ c166a83a) ==
+agree    hdr-v1-minimal bytes=174 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V1 sigs=1 msg_len=110
+agree    hdr-v2-ed25519-minimal bytes=175 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V2 sigs=1 msg_len=110
+agree    hdr-v2-mldsa44-minimal bytes=3844 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V2 sigs=1 msg_len=110
+agree    hdr-v1-config-mask-0x1f bytes=200 lean=parse:ok sanitize:heapSizeInvalid | rust unsanitized=ok sanitized=ok version=V1 sigs=1 msg_len=136 [heap-size value check not enforced by transaction-view; enforced by runtime limits]
+agree    hdr-v2-config-mask-0x1c bytes=200 lean=parse:ok sanitize:heapSizeInvalid | rust unsanitized=ok sanitized=ok version=V2 sigs=1 msg_len=135 [heap-size value check not enforced by transaction-view; enforced by runtime limits]
+agree    hdr-empty bytes=0 lean=parse:error:empty sanitize:- | rust unsanitized=err sanitized=err -
+agree    hdr-legacy-first-byte-0x01 bytes=3 lean=parse:error:legacyOrV0 sanitize:- | rust unsanitized=err sanitized=err -
+agree    hdr-version-0x80 bytes=174 lean=parse:error:unknownVersion sanitize:- | rust unsanitized=err sanitized=err -
+agree    hdr-version-0x83 bytes=174 lean=parse:error:unknownVersion sanitize:- | rust unsanitized=err sanitized=err -
+agree    hdr-version-0xff bytes=175 lean=parse:error:unknownVersion sanitize:- | rust unsanitized=err sanitized=err -
+agree    hdr-v1-fee-payer-readonly bytes=174 lean=parse:ok sanitize:feePayerReadonly | rust unsanitized=ok sanitized=err version=V1 sigs=1 msg_len=110
+agree    hdr-v2-zero-required-signatures bytes=110 lean=parse:ok sanitize:zeroRequiredSignatures | rust unsanitized=ok sanitized=err version=V2 sigs=0 msg_len=110
+agree    hdr-v1-addresses-too-few bytes=300 lean=parse:ok sanitize:addressCountTooSmall | rust unsanitized=ok sanitized=err version=V1 sigs=2 msg_len=172
+agree    hdr-v1-13-signers bytes=1400 lean=parse:ok sanitize:tooManySignatures | rust unsanitized=ok sanitized=ok version=V1 sigs=13 msg_len=568 [12-signature cap not enforced by transaction-view; enforced by runtime limits]
+agree    hdr-v1-config-mask-bit0-only bytes=200 lean=parse:ok sanitize:configMaskInvalid | rust unsanitized=err sanitized=err - [config mask rejected at parse by Rust, at sanitize by Lean]
+agree    hdr-v2-config-mask-reserved-bit5 bytes=200 lean=parse:ok sanitize:configMaskInvalid | rust unsanitized=err sanitized=err - [config mask rejected at parse by Rust, at sanitize by Lean]
+agree    hdr-v1-truncated-prefix bytes=20 lean=parse:error:truncatedMessage sanitize:- | rust unsanitized=err sanitized=err -
+agree    hdr-v1-truncated-signature bytes=173 lean=parse:error:truncatedSignatures sanitize:- | rust unsanitized=err sanitized=err -
+agree    hdr-v1-trailing-byte bytes=175 lean=parse:error:trailingBytes sanitize:- | rust unsanitized=err sanitized=err -
+agree    hdr-v2-trailing-byte bytes=3845 lean=parse:error:trailingBytes sanitize:- | rust unsanitized=err sanitized=err -
+agree    hdr-v2-truncated-mldsa44 bytes=3843 lean=parse:error:truncatedSignatures sanitize:- | rust unsanitized=err sanitized=err -
+agree    hdr-v2-unknown-scheme-0x02 bytes=175 lean=parse:error:unknownScheme sanitize:- | rust unsanitized=err sanitized=err -
+agree    size-v1-8192 bytes=8192 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V1 sigs=1 msg_len=8128
+agree    size-v1-8193 bytes=8193 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V1 sigs=1 msg_len=8129
+agree    size-v1-12288 bytes=12288 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V1 sigs=1 msg_len=12224
+agree    size-v1-12289 bytes=12289 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V1 sigs=1 msg_len=12225
+agree    size-v2-8192 bytes=8192 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V2 sigs=1 msg_len=8127
+agree    size-v2-8193 bytes=8193 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V2 sigs=1 msg_len=8128
+agree    size-v2-12288 bytes=12288 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V2 sigs=1 msg_len=12223
+agree    size-v2-12289 bytes=12289 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V2 sigs=1 msg_len=12224
+agree    v2-mldsa44-1-message-8554 bytes=12288 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V2 sigs=1 msg_len=8554
+agree    v2-mldsa44-1-message-8555 bytes=12289 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V2 sigs=1 msg_len=8555
+agree    v2-mldsa44-1-signers-minimal bytes=3844 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V2 sigs=1 msg_len=110
+agree    v2-mldsa44-2-signers-minimal bytes=7610 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V2 sigs=2 msg_len=142
+agree    v2-mldsa44-3-signers-minimal bytes=11376 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V2 sigs=3 msg_len=174
+agree    v2-mldsa44-4-signers-minimal bytes=15142 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V2 sigs=4 msg_len=206
+agree    v2-mldsa44-2-signers-at-12288 bytes=12288 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V2 sigs=2 msg_len=4820
+agree    v2-mldsa44-3-signers-at-12288 bytes=12288 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V2 sigs=3 msg_len=1086
+agree    live-edgenet-slot-2118255-v2 bytes=4126 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V2 sigs=1 msg_len=392
+checked=39 agree=39 skipped_compact_u16=16
+
+== multi-implementation differential run (crosscheck/txv2-diff.mjs) ==
+full per-vector log: crosscheck/diff.log; machine-readable: crosscheck/diff-results.json; summary: DIFF_REPORT.md
+agave sanitized vs lean structural: 36/39
+kit decode vs lean structural: 30/39
+web3.js @12288 vs lean active: 33/39
+web3.js @8192 vs lean inactive: 31/39
+firedancer vs lean inactive: 39/39

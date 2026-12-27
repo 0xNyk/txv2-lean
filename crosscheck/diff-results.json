@@ -1,0 +1,1970 @@
+{
+  "kitVersion": "8.7.0-experimental-20261222145545",
+  "w3Version": "4.0.0-experimental-20261223183733",
+  "rows": [
+    {
+      "id": "hdr-v1-minimal",
+      "category": "header",
+      "bytes": 174,
+      "supplemental": false,
+      "lean": {
+        "parse": "ok",
+        "sanitize": "ok",
+        "error": null,
+        "structural": "accept",
+        "version": 1,
+        "sigs": 1,
+        "msgLen": 110,
+        "sizeInactive": "accept",
+        "sizeActive": "accept"
+      },
+      "agave": {
+        "framing": "accept",
+        "sanitized": "accept",
+        "version": "V1",
+        "sigs": 1,
+        "msgLen": 110
+      },
+      "kit": {
+        "result": "accept",
+        "version": 1,
+        "sigs": 1,
+        "msgLen": 110,
+        "messageDecoderConsumed": 110,
+        "messageFullyConsumed": true,
+        "missingSigs": 1,
+        "msgErr": null
+      },
+      "web3": {
+        "route": "VersionedTransaction.deserialize",
+        "result": {
+          "result": "accept",
+          "version": 1,
+          "sigs": 1,
+          "reserializesSame": true
+        }
+      },
+      "firedancer": {
+        "result": "accept",
+        "version": 1,
+        "sigs": 1,
+        "msgLen": 110
+      }
+    },
+    {
+      "id": "hdr-v2-ed25519-minimal",
+      "category": "header",
+      "bytes": 175,
+      "supplemental": false,
+      "lean": {
+        "parse": "ok",
+        "sanitize": "ok",
+        "error": null,
+        "structural": "accept",
+        "version": 2,
+        "sigs": 1,
+        "msgLen": 110,
+        "sizeInactive": "accept",
+        "sizeActive": "accept"
+      },
+      "agave": {
+        "framing": "accept",
+        "sanitized": "accept",
+        "version": "V2",
+        "sigs": 1,
+        "msgLen": 110
+      },
+      "kit": {
+        "result": "accept",
+        "version": 2,
+        "sigs": 1,
+        "msgLen": 110,
+        "messageDecoderConsumed": 110,
+        "messageFullyConsumed": true,
+        "missingSigs": 1,
+        "msgErr": null
+      },
+      "web3": {
+        "route": "TransactionV2.from",
+        "limit8192": {
+          "result": "accept",
+          "version": 2,
+          "sigs": 1,
+          "msgLen": 110
+        },
+        "limit12288": {
+          "result": "accept",
+          "version": 2,
+          "sigs": 1,
+          "msgLen": 110
+        }
+      },
+      "firedancer": {
+        "result": "accept",
+        "version": 2,
+        "sigs": 1,
+        "msgLen": 110
+      }
+    },
+    {
+      "id": "hdr-v2-mldsa44-minimal",
+      "category": "header",
+      "bytes": 3844,
+      "supplemental": false,
+      "lean": {
+        "parse": "ok",
+        "sanitize": "ok",
+        "error": null,
+        "structural": "accept",
+        "version": 2,
+        "sigs": 1,
+        "msgLen": 110,
+        "sizeInactive": "accept",
+        "sizeActive": "accept"
+      },
+      "agave": {
+        "framing": "accept",
+        "sanitized": "accept",
+        "version": "V2",
+        "sigs": 1,
+        "msgLen": 110
+      },
+      "kit": {
+        "result": "accept",
+        "version": 2,
+        "sigs": 1,
+        "msgLen": 110,
+        "messageDecoderConsumed": 110,
+        "messageFullyConsumed": true,
+        "missingSigs": 0,
+        "msgErr": null
+      },
+      "web3": {
+        "route": "TransactionV2.from",
+        "limit8192": {
+          "result": "accept",
+          "version": 2,
+          "sigs": 1,
+          "msgLen": 110
+        },
+        "limit12288": {
+          "result": "accept",
+          "version": 2,
+          "sigs": 1,
+          "msgLen": 110
+        }
+      },
+      "firedancer": {
+        "result": "accept",
+        "version": 2,
+        "sigs": 1,
+        "msgLen": 110
+      }
+    },
+    {
+      "id": "hdr-v1-config-mask-0x1f",
+      "category": "header",
+      "bytes": 200,
+      "supplemental": false,
+      "lean": {
+        "parse": "ok",
+        "sanitize": "heapSizeInvalid",
+        "error": null,
+        "structural": "reject",
+        "version": 1,
+        "sigs": 1,
+        "msgLen": 136,
+        "sizeInactive": "reject:sanitize:heapSizeInvalid",
+        "sizeActive": "reject:sanitize:heapSizeInvalid"
+      },
+      "agave": {
+        "framing": "accept",
+        "sanitized": "accept",
+        "version": "V1",
+        "sigs": 1,
+        "msgLen": 136
+      },
+      "kit": {
+        "result": "accept",
+        "version": 1,
+        "sigs": 1,
+        "msgLen": 136,
+        "messageDecoderConsumed": 136,
+        "messageFullyConsumed": true,
+        "missingSigs": 1,
+        "msgErr": null
+      },
+      "web3": {
+        "route": "VersionedTransaction.deserialize",
+        "result": {
+          "result": "accept",
+          "version": 1,
+          "sigs": 1,
+          "reserializesSame": true
+        }
+      },
+      "firedancer": {
+        "result": "reject"
+      }
+    },
+    {
+      "id": "hdr-v2-config-mask-0x1c",
+      "category": "header",
+      "bytes": 200,
+      "supplemental": false,
+      "lean": {
+        "parse": "ok",
+        "sanitize": "heapSizeInvalid",
+        "error": null,
+        "structural": "reject",
+        "version": 2,
+        "sigs": 1,
+        "msgLen": 135,
+        "sizeInactive": "reject:sanitize:heapSizeInvalid",
+        "sizeActive": "reject:sanitize:heapSizeInvalid"
+      },
+      "agave": {
+        "framing": "accept",
+        "sanitized": "accept",
+        "version": "V2",
+        "sigs": 1,
+        "msgLen": 135
+      },
+      "kit": {
+        "result": "accept",
+        "version": 2,
+        "sigs": 1,
+        "msgLen": 135,
+        "messageDecoderConsumed": 135,
+        "messageFullyConsumed": true,
+        "missingSigs": 1,
+        "msgErr": null
+      },
+      "web3": {
+        "route": "TransactionV2.from",
+        "limit8192": {
+          "result": "accept",
+          "version": 2,
+          "sigs": 1,
+          "msgLen": 135
+        },
+        "limit12288": {
+          "result": "accept",
+          "version": 2,
+          "sigs": 1,
+          "msgLen": 135
+        }
+      },
+      "firedancer": {
+        "result": "reject"
+      }
+    },
+    {
+      "id": "hdr-empty",
+      "category": "header",
+      "bytes": 0,
+      "supplemental": false,
+      "lean": {
+        "parse": "error",
+        "sanitize": null,
+        "error": "empty",
+        "structural": "reject",
+        "version": null,
+        "sigs": null,
+        "msgLen": null,
+        "sizeInactive": "reject:parse:empty",
+        "sizeActive": "reject:parse:empty"
+      },
+      "agave": {
+        "framing": "reject",
+        "sanitized": "reject",
+        "version": null,
+        "sigs": null,
+        "msgLen": null
+      },
+      "kit": {
+        "result": "reject",
+        "error": "Transaction bytes are empty, so no transaction can be decoded"
+      },
+      "web3": {
+        "route": "VersionedTransaction.deserialize",
+        "result": {
+          "result": "reject",
+          "error": "Codec [u8] cannot decode empty byte arrays."
+        }
+      },
+      "firedancer": {
+        "result": "reject"
+      }
+    },
+    {
+      "id": "hdr-legacy-first-byte-0x01",
+      "category": "header",
+      "bytes": 3,
+      "supplemental": false,
+      "lean": {
+        "parse": "error",
+        "sanitize": null,
+        "error": "legacyOrV0",
+        "structural": "reject",
+        "version": null,
+        "sigs": null,
+        "msgLen": null,
+        "sizeInactive": "reject:parse:legacyOrV0",
+        "sizeActive": "reject:parse:legacyOrV0"
+      },
+      "agave": {
+        "framing": "reject",
+        "sanitized": "reject",
+        "version": null,
+        "sigs": null,
+        "msgLen": null
+      },
+      "kit": {
+        "result": "reject",
+        "error": "Codec [fixCodecSize] expected 64 bytes, got 2."
+      },
+      "web3": {
+        "route": "VersionedTransaction.deserialize",
+        "result": {
+          "result": "reject",
+          "error": "Codec [fixCodecSize] expected 64 bytes, got 2."
+        }
+      },
+      "firedancer": {
+        "result": "reject"
+      }
+    },
+    {
+      "id": "hdr-version-0x80",
+      "category": "header",
+      "bytes": 174,
+      "supplemental": false,
+      "lean": {
+        "parse": "error",
+        "sanitize": null,
+        "error": "unknownVersion",
+        "structural": "reject",
+        "version": null,
+        "sigs": null,
+        "msgLen": null,
+        "sizeInactive": "reject:parse:unknownVersion",
+        "sizeActive": "reject:parse:unknownVersion"
+      },
+      "agave": {
+        "framing": "reject",
+        "sanitized": "reject",
+        "version": null,
+        "sigs": null,
+        "msgLen": null
+      },
+      "kit": {
+        "result": "reject",
+        "error": "Transaction version 0 must be encoded with signatures first. This transaction was encoded with first byte 128, which is expected to be a sig"
+      },
+      "web3": {
+        "route": "VersionedTransaction.deserialize",
+        "result": {
+          "result": "reject",
+          "error": "Version 0 transactions must be serialized signatures first"
+        }
+      },
+      "firedancer": {
+        "result": "reject"
+      }
+    },
+    {
+      "id": "hdr-version-0x83",
+      "category": "header",
+      "bytes": 174,
+      "supplemental": false,
+      "lean": {
+        "parse": "error",
+        "sanitize": null,
+        "error": "unknownVersion",
+        "structural": "reject",
+        "version": null,
+        "sigs": null,
+        "msgLen": null,
+        "sizeInactive": "reject:parse:unknownVersion",
+        "sizeActive": "reject:parse:unknownVersion"
+      },
+      "agave": {
+        "framing": "reject",
+        "sanitized": "reject",
+        "version": null,
+        "sigs": null,
+        "msgLen": null
+      },
+      "kit": {
+        "result": "reject",
+        "error": "This version of Kit does not support decoding transactions with version 3. The current max supported version is 2."
+      },
+      "web3": {
+        "route": "VersionedTransaction.deserialize",
+        "result": {
+          "result": "reject",
+          "error": "Invalid transaction discriminator 131"
+        }
+      },
+      "firedancer": {
+        "result": "reject"
+      }
+    },
+    {
+      "id": "hdr-version-0xff",
+      "category": "header",
+      "bytes": 175,
+      "supplemental": false,
+      "lean": {
+        "parse": "error",
+        "sanitize": null,
+        "error": "unknownVersion",
+        "structural": "reject",
+        "version": null,
+        "sigs": null,
+        "msgLen": null,
+        "sizeInactive": "reject:parse:unknownVersion",
+        "sizeActive": "reject:parse:unknownVersion"
+      },
+      "agave": {
+        "framing": "reject",
+        "sanitized": "reject",
+        "version": null,
+        "sigs": null,
+        "msgLen": null
+      },
+      "kit": {
+        "result": "reject",
+        "error": "This version of Kit does not support decoding transactions with version 127. The current max supported version is 2."
+      },
+      "web3": {
+        "route": "VersionedTransaction.deserialize",
+        "result": {
+          "result": "reject",
+          "error": "Invalid transaction discriminator 255"
+        }
+      },
+      "firedancer": {
+        "result": "reject"
+      }
+    },
+    {
+      "id": "hdr-v1-fee-payer-readonly",
+      "category": "header",
+      "bytes": 174,
+      "supplemental": false,
+      "lean": {
+        "parse": "ok",
+        "sanitize": "feePayerReadonly",
+        "error": null,
+        "structural": "reject",
+        "version": 1,
+        "sigs": 1,
+        "msgLen": 110,
+        "sizeInactive": "reject:sanitize:feePayerReadonly",
+        "sizeActive": "reject:sanitize:feePayerReadonly"
+      },
+      "agave": {
+        "framing": "accept",
+        "sanitized": "reject",
+        "version": "V1",
+        "sigs": 1,
+        "msgLen": 110
+      },
+      "kit": {
+        "result": "accept",
+        "version": 1,
+        "sigs": 1,
+        "msgLen": 110,
+        "messageDecoderConsumed": 110,
+        "messageFullyConsumed": true,
+        "missingSigs": 1,
+        "msgErr": null
+      },
+      "web3": {
+        "route": "VersionedTransaction.deserialize",
+        "result": {
+          "result": "accept",
+          "version": 1,
+          "sigs": 1,
+          "reserializesSame": true
+        }
+      },
+      "firedancer": {
+        "result": "reject"
+      }
+    },
+    {
+      "id": "hdr-v2-zero-required-signatures",
+      "category": "header",
+      "bytes": 110,
+      "supplemental": false,
+      "lean": {
+        "parse": "ok",
+        "sanitize": "zeroRequiredSignatures",
+        "error": null,
+        "structural": "reject",
+        "version": 2,
+        "sigs": 0,
+        "msgLen": 110,
+        "sizeInactive": "reject:sanitize:zeroRequiredSignatures",
+        "sizeActive": "reject:sanitize:zeroRequiredSignatures"
+      },
+      "agave": {
+        "framing": "accept",
+        "sanitized": "reject",
+        "version": "V2",
+        "sigs": 0,
+        "msgLen": 110
+      },
+      "kit": {
+        "result": "accept",
+        "version": 2,
+        "sigs": 0,
+        "msgLen": 110,
+        "messageDecoderConsumed": 110,
+        "messageFullyConsumed": true,
+        "missingSigs": 0,
+        "msgErr": null
+      },
+      "web3": {
+        "route": "TransactionV2.from",
+        "limit8192": {
+          "result": "reject",
+          "error": "v2 transactions require 1 to 12 signers but found 0"
+        },
+        "limit12288": {
+          "result": "reject",
+          "error": "v2 transactions require 1 to 12 signers but found 0"
+        }
+      },
+      "firedancer": {
+        "result": "reject"
+      }
+    },
+    {
+      "id": "hdr-v1-addresses-too-few",
+      "category": "header",
+      "bytes": 300,
+      "supplemental": false,
+      "lean": {
+        "parse": "ok",
+        "sanitize": "addressCountTooSmall",
+        "error": null,
+        "structural": "reject",
+        "version": 1,
+        "sigs": 2,
+        "msgLen": 172,
+        "sizeInactive": "reject:sanitize:addressCountTooSmall",
+        "sizeActive": "reject:sanitize:addressCountTooSmall"
+      },
+      "agave": {
+        "framing": "accept",
+        "sanitized": "reject",
+        "version": "V1",
+        "sigs": 2,
+        "msgLen": 172
+      },
+      "kit": {
+        "result": "accept",
+        "version": 1,
+        "sigs": 2,
+        "msgLen": 172,
+        "messageDecoderConsumed": 172,
+        "messageFullyConsumed": true,
+        "missingSigs": 2,
+        "msgErr": null
+      },
+      "web3": {
+        "route": "VersionedTransaction.deserialize",
+        "result": {
+          "result": "accept",
+          "version": 1,
+          "sigs": 2,
+          "reserializesSame": true
+        }
+      },
+      "firedancer": {
+        "result": "reject"
+      }
+    },
+    {
+      "id": "hdr-v1-13-signers",
+      "category": "header",
+      "bytes": 1400,
+      "supplemental": false,
+      "lean": {
+        "parse": "ok",
+        "sanitize": "tooManySignatures",
+        "error": null,
+        "structural": "reject",
+        "version": 1,
+        "sigs": 13,
+        "msgLen": 568,
+        "sizeInactive": "reject:sanitize:tooManySignatures",
+        "sizeActive": "reject:sanitize:tooManySignatures"
+      },
+      "agave": {
+        "framing": "accept",
+        "sanitized": "accept",
+        "version": "V1",
+        "sigs": 13,
+        "msgLen": 568
+      },
+      "kit": {
+        "result": "accept",
+        "version": 1,
+        "sigs": 13,
+        "msgLen": 568,
+        "messageDecoderConsumed": 568,
+        "messageFullyConsumed": true,
+        "missingSigs": 13,
+        "msgErr": null
+      },
+      "web3": {
+        "route": "VersionedTransaction.deserialize",
+        "result": {
+          "result": "accept",
+          "version": 1,
+          "sigs": 13,
+          "reserializesSame": true
+        }
+      },
+      "firedancer": {
+        "result": "reject"
+      }
+    },
+    {
+      "id": "hdr-v1-config-mask-bit0-only",
+      "category": "header",
+      "bytes": 200,
+      "supplemental": false,
+      "lean": {
+        "parse": "ok",
+        "sanitize": "configMaskInvalid",
+        "error": null,
+        "structural": "reject",
+        "version": 1,
+        "sigs": 1,
+        "msgLen": 136,
+        "sizeInactive": "reject:sanitize:configMaskInvalid",
+        "sizeActive": "reject:sanitize:configMaskInvalid"
+      },
+      "agave": {
+        "framing": "reject",
+        "sanitized": "reject",
+        "version": null,
+        "sigs": null,
+        "msgLen": null
+      },
+      "kit": {
+        "result": "accept",
+        "version": 1,
+        "sigs": 1,
+        "msgLen": 136,
+        "messageDecoderConsumed": null,
+        "messageFullyConsumed": false,
+        "missingSigs": 1,
+        "msgErr": "Invalid transaction config mask: 1. Bits 0 and 1 must match (both set or both unset)"
+      },
+      "web3": {
+        "route": "VersionedTransaction.deserialize",
+        "result": {
+          "result": "reject",
+          "error": "Invalid transaction config mask: 1. Bits 0 and 1 must match (both set or both unset)"
+        }
+      },
+      "firedancer": {
+        "result": "reject"
+      }
+    },
+    {
+      "id": "hdr-v2-config-mask-reserved-bit5",
+      "category": "header",
+      "bytes": 200,
+      "supplemental": false,
+      "lean": {
+        "parse": "ok",
+        "sanitize": "configMaskInvalid",
+        "error": null,
+        "structural": "reject",
+        "version": 2,
+        "sigs": 1,
+        "msgLen": 135,
+        "sizeInactive": "reject:sanitize:configMaskInvalid",
+        "sizeActive": "reject:sanitize:configMaskInvalid"
+      },
+      "agave": {
+        "framing": "reject",
+        "sanitized": "reject",
+        "version": null,
+        "sigs": null,
+        "msgLen": null
+      },
+      "kit": {
+        "result": "reject",
+        "error": "Codec [typedSignature] expected 3734 bytes, got 90."
+      },
+      "web3": {
+        "route": "TransactionV2.from",
+        "limit8192": {
+          "result": "reject",
+          "error": "Unexpected bits set in the transaction config mask"
+        },
+        "limit12288": {
+          "result": "reject",
+          "error": "Unexpected bits set in the transaction config mask"
+        }
+      },
+      "firedancer": {
+        "result": "reject"
+      }
+    },
+    {
+      "id": "hdr-v1-truncated-prefix",
+      "category": "header",
+      "bytes": 20,
+      "supplemental": false,
+      "lean": {
+        "parse": "error",
+        "sanitize": null,
+        "error": "truncatedMessage",
+        "structural": "reject",
+        "version": null,
+        "sigs": null,
+        "msgLen": null,
+        "sizeInactive": "reject:parse:truncatedMessage",
+        "sizeActive": "reject:parse:truncatedMessage"
+      },
+      "agave": {
+        "framing": "reject",
+        "sanitized": "reject",
+        "version": null,
+        "sigs": null,
+        "msgLen": null
+      },
+      "kit": {
+        "result": "reject",
+        "error": "The provided transaction bytes expect that there should be 1 signatures, but the bytes are not long enough to contain a transaction message "
+      },
+      "web3": {
+        "route": "VersionedTransaction.deserialize",
+        "result": {
+          "result": "reject",
+          "error": "Transaction is too short for the number of signatures it requires"
+        }
+      },
+      "firedancer": {
+        "result": "reject"
+      }
+    },
+    {
+      "id": "hdr-v1-truncated-signature",
+      "category": "header",
+      "bytes": 173,
+      "supplemental": false,
+      "lean": {
+        "parse": "error",
+        "sanitize": null,
+        "error": "truncatedSignatures",
+        "structural": "reject",
+        "version": null,
+        "sigs": null,
+        "msgLen": null,
+        "sizeInactive": "reject:parse:truncatedSignatures",
+        "sizeActive": "reject:parse:truncatedSignatures"
+      },
+      "agave": {
+        "framing": "reject",
+        "sanitized": "reject",
+        "version": null,
+        "sigs": null,
+        "msgLen": null
+      },
+      "kit": {
+        "result": "accept",
+        "version": 1,
+        "sigs": 1,
+        "msgLen": 109,
+        "messageDecoderConsumed": null,
+        "messageFullyConsumed": false,
+        "missingSigs": 1,
+        "msgErr": "Codec [u16] expected 2 bytes, got 1."
+      },
+      "web3": {
+        "route": "VersionedTransaction.deserialize",
+        "result": {
+          "result": "reject",
+          "error": "Codec [u16] expected 2 bytes, got 1."
+        }
+      },
+      "firedancer": {
+        "result": "reject"
+      }
+    },
+    {
+      "id": "hdr-v1-trailing-byte",
+      "category": "header",
+      "bytes": 175,
+      "supplemental": false,
+      "lean": {
+        "parse": "error",
+        "sanitize": null,
+        "error": "trailingBytes",
+        "structural": "reject",
+        "version": null,
+        "sigs": null,
+        "msgLen": null,
+        "sizeInactive": "reject:parse:trailingBytes",
+        "sizeActive": "reject:parse:trailingBytes"
+      },
+      "agave": {
+        "framing": "reject",
+        "sanitized": "reject",
+        "version": null,
+        "sigs": null,
+        "msgLen": null
+      },
+      "kit": {
+        "result": "accept",
+        "version": 1,
+        "sigs": 1,
+        "msgLen": 111,
+        "messageDecoderConsumed": 110,
+        "messageFullyConsumed": false,
+        "missingSigs": 1,
+        "msgErr": null
+      },
+      "web3": {
+        "route": "VersionedTransaction.deserialize",
+        "result": {
+          "result": "reject",
+          "error": "This decoder expected a byte array of exactly 110 bytes, but 1 unexpected excess bytes remained after decoding. Are you sure that you have c"
+        }
+      },
+      "firedancer": {
+        "result": "reject"
+      }
+    },
+    {
+      "id": "hdr-v2-trailing-byte",
+      "category": "header",
+      "bytes": 3845,
+      "supplemental": false,
+      "lean": {
+        "parse": "error",
+        "sanitize": null,
+        "error": "trailingBytes",
+        "structural": "reject",
+        "version": null,
+        "sigs": null,
+        "msgLen": null,
+        "sizeInactive": "reject:parse:trailingBytes",
+        "sizeActive": "reject:parse:trailingBytes"
+      },
+      "agave": {
+        "framing": "reject",
+        "sanitized": "reject",
+        "version": null,
+        "sigs": null,
+        "msgLen": null
+      },
+      "kit": {
+        "result": "reject",
+        "error": "Found 1 unexpected bytes after the typed signatures of a v2 transaction. Typed signatures must end at the end of the transaction."
+      },
+      "web3": {
+        "route": "TransactionV2.from",
+        "limit8192": {
+          "result": "reject",
+          "error": "Found 1 trailing bytes after the typed signatures"
+        },
+        "limit12288": {
+          "result": "reject",
+          "error": "Found 1 trailing bytes after the typed signatures"
+        }
+      },
+      "firedancer": {
+        "result": "reject"
+      }
+    },
+    {
+      "id": "hdr-v2-truncated-mldsa44",
+      "category": "header",
+      "bytes": 3843,
+      "supplemental": false,
+      "lean": {
+        "parse": "error",
+        "sanitize": null,
+        "error": "truncatedSignatures",
+        "structural": "reject",
+        "version": null,
+        "sigs": null,
+        "msgLen": null,
+        "sizeInactive": "reject:parse:truncatedSignatures",
+        "sizeActive": "reject:parse:truncatedSignatures"
+      },
+      "agave": {
+        "framing": "reject",
+        "sanitized": "reject",
+        "version": null,
+        "sigs": null,
+        "msgLen": null
+      },
+      "kit": {
+        "result": "reject",
+        "error": "Codec [typedSignature] expected 3734 bytes, got 3733."
+      },
+      "web3": {
+        "route": "TransactionV2.from",
+        "limit8192": {
+          "result": "reject",
+          "error": "Typed signature 0 is truncated"
+        },
+        "limit12288": {
+          "result": "reject",
+          "error": "Typed signature 0 is truncated"
+        }
+      },
+      "firedancer": {
+        "result": "reject"
+      }
+    },
+    {
+      "id": "hdr-v2-unknown-scheme-0x02",
+      "category": "header",
+      "bytes": 175,
+      "supplemental": false,
+      "lean": {
+        "parse": "error",
+        "sanitize": null,
+        "error": "unknownScheme",
+        "structural": "reject",
+        "version": null,
+        "sigs": null,
+        "msgLen": null,
+        "sizeInactive": "reject:parse:unknownScheme",
+        "sizeActive": "reject:parse:unknownScheme"
+      },
+      "agave": {
+        "framing": "reject",
+        "sanitized": "reject",
+        "version": null,
+        "sigs": null,
+        "msgLen": null
+      },
+      "kit": {
+        "result": "reject",
+        "error": "Typed signature scheme 2 is not supported. Kit supports Ed25519 (0) and ML-DSA-44 (1) typed signatures."
+      },
+      "web3": {
+        "route": "TransactionV2.from",
+        "limit8192": {
+          "result": "reject",
+          "error": "Typed signature 0 has unknown signature scheme 0x02"
+        },
+        "limit12288": {
+          "result": "reject",
+          "error": "Typed signature 0 has unknown signature scheme 0x02"
+        }
+      },
+      "firedancer": {
+        "result": "reject"
+      }
+    },
+    {
+      "id": "size-v1-8192",
+      "category": "size-boundary",
+      "bytes": 8192,
+      "supplemental": false,
+      "lean": {
+        "parse": "ok",
+        "sanitize": "ok",
+        "error": null,
+        "structural": "accept",
+        "version": 1,
+        "sigs": 1,
+        "msgLen": 8128,
+        "sizeInactive": "accept",
+        "sizeActive": "accept"
+      },
+      "agave": {
+        "framing": "accept",
+        "sanitized": "accept",
+        "version": "V1",
+        "sigs": 1,
+        "msgLen": 8128
+      },
+      "kit": {
+        "result": "accept",
+        "version": 1,
+        "sigs": 1,
+        "msgLen": 8128,
+        "messageDecoderConsumed": 8128,
+        "messageFullyConsumed": true,
+        "missingSigs": 1,
+        "msgErr": null
+      },
+      "web3": {
+        "route": "VersionedTransaction.deserialize",
+        "result": {
+          "result": "accept",
+          "version": 1,
+          "sigs": 1,
+          "reserializesSame": true
+        }
+      },
+      "firedancer": {
+        "result": "accept",
+        "version": 1,
+        "sigs": 1,
+        "msgLen": 8128
+      }
+    },
+    {
+      "id": "size-v1-8193",
+      "category": "size-boundary",
+      "bytes": 8193,
+      "supplemental": false,
+      "lean": {
+        "parse": "ok",
+        "sanitize": "ok",
+        "error": null,
+        "structural": "accept",
+        "version": 1,
+        "sigs": 1,
+        "msgLen": 8129,
+        "sizeInactive": "reject:size",
+        "sizeActive": "accept"
+      },
+      "agave": {
+        "framing": "accept",
+        "sanitized": "accept",
+        "version": "V1",
+        "sigs": 1,
+        "msgLen": 8129
+      },
+      "kit": {
+        "result": "accept",
+        "version": 1,
+        "sigs": 1,
+        "msgLen": 8129,
+        "messageDecoderConsumed": 8129,
+        "messageFullyConsumed": true,
+        "missingSigs": 1,
+        "msgErr": null
+      },
+      "web3": {
+        "route": "VersionedTransaction.deserialize",
+        "result": {
+          "result": "accept",
+          "version": 1,
+          "sigs": 1,
+          "reserializesSame": true
+        }
+      },
+      "firedancer": {
+        "result": "reject"
+      }
+    },
+    {
+      "id": "size-v1-12288",
+      "category": "size-boundary",
+      "bytes": 12288,
+      "supplemental": false,
+      "lean": {
+        "parse": "ok",
+        "sanitize": "ok",
+        "error": null,
+        "structural": "accept",
+        "version": 1,
+        "sigs": 1,
+        "msgLen": 12224,
+        "sizeInactive": "reject:size",
+        "sizeActive": "accept"
+      },
+      "agave": {
+        "framing": "accept",
+        "sanitized": "accept",
+        "version": "V1",
+        "sigs": 1,
+        "msgLen": 12224
+      },
+      "kit": {
+        "result": "accept",
+        "version": 1,
+        "sigs": 1,
+        "msgLen": 12224,
+        "messageDecoderConsumed": 12224,
+        "messageFullyConsumed": true,
+        "missingSigs": 1,
+        "msgErr": null
+      },
+      "web3": {
+        "route": "VersionedTransaction.deserialize",
+        "result": {
+          "result": "accept",
+          "version": 1,
+          "sigs": 1,
+          "reserializesSame": true
+        }
+      },
+      "firedancer": {
+        "result": "reject"
+      }
+    },
+    {
+      "id": "size-v1-12289",
+      "category": "size-boundary",
+      "bytes": 12289,
+      "supplemental": false,
+      "lean": {
+        "parse": "ok",
+        "sanitize": "ok",
+        "error": null,
+        "structural": "accept",
+        "version": 1,
+        "sigs": 1,
+        "msgLen": 12225,
+        "sizeInactive": "reject:size",
+        "sizeActive": "reject:size"
+      },
+      "agave": {
+        "framing": "accept",
+        "sanitized": "accept",
+        "version": "V1",
+        "sigs": 1,
+        "msgLen": 12225
+      },
+      "kit": {
+        "result": "accept",
+        "version": 1,
+        "sigs": 1,
+        "msgLen": 12225,
+        "messageDecoderConsumed": 12225,
+        "messageFullyConsumed": true,
+        "missingSigs": 1,
+        "msgErr": null
+      },
+      "web3": {
+        "route": "VersionedTransaction.deserialize",
+        "result": {
+          "result": "accept",
+          "version": 1,
+          "sigs": 1,
+          "reserializesSame": true
+        }
+      },
+      "firedancer": {
+        "result": "reject"
+      }
+    },
+    {
+      "id": "size-v2-8192",
+      "category": "size-boundary",
+      "bytes": 8192,
+      "supplemental": false,
+      "lean": {
+        "parse": "ok",
+        "sanitize": "ok",
+        "error": null,
+        "structural": "accept",
+        "version": 2,
+        "sigs": 1,
+        "msgLen": 8127,
+        "sizeInactive": "accept",
+        "sizeActive": "accept"
+      },
+      "agave": {
+        "framing": "accept",
+        "sanitized": "accept",
+        "version": "V2",
+        "sigs": 1,
+        "msgLen": 8127
+      },
+      "kit": {
+        "result": "accept",
+        "version": 2,
+        "sigs": 1,
+        "msgLen": 8127,
+        "messageDecoderConsumed": 8127,
+        "messageFullyConsumed": true,
+        "missingSigs": 1,
+        "msgErr": null
+      },
+      "web3": {
+        "route": "TransactionV2.from",
+        "limit8192": {
+          "result": "accept",
+          "version": 2,
+          "sigs": 1,
+          "msgLen": 8127
+        },
+        "limit12288": {
+          "result": "accept",
+          "version": 2,
+          "sigs": 1,
+          "msgLen": 8127
+        }
+      },
+      "firedancer": {
+        "result": "accept",
+        "version": 2,
+        "sigs": 1,
+        "msgLen": 8127
+      }
+    },
+    {
+      "id": "size-v2-8193",
+      "category": "size-boundary",
+      "bytes": 8193,
+      "supplemental": false,
+      "lean": {
+        "parse": "ok",
+        "sanitize": "ok",
+        "error": null,
+        "structural": "accept",
+        "version": 2,
+        "sigs": 1,
+        "msgLen": 8128,
+        "sizeInactive": "reject:size",
+        "sizeActive": "accept"
+      },
+      "agave": {
+        "framing": "accept",
+        "sanitized": "accept",
+        "version": "V2",
+        "sigs": 1,
+        "msgLen": 8128
+      },
+      "kit": {
+        "result": "accept",
+        "version": 2,
+        "sigs": 1,
+        "msgLen": 8128,
+        "messageDecoderConsumed": 8128,
+        "messageFullyConsumed": true,
+        "missingSigs": 1,
+        "msgErr": null
+      },
+      "web3": {
+        "route": "TransactionV2.from",
+        "limit8192": {
+          "result": "reject",
+          "error": "Transaction too large: 8193 > 8192 bytes"
+        },
+        "limit12288": {
+          "result": "accept",
+          "version": 2,
+          "sigs": 1,
+          "msgLen": 8128
+        }
+      },
+      "firedancer": {
+        "result": "reject"
+      }
+    },
+    {
+      "id": "size-v2-12288",
+      "category": "size-boundary",
+      "bytes": 12288,
+      "supplemental": false,
+      "lean": {
+        "parse": "ok",
+        "sanitize": "ok",
+        "error": null,
+        "structural": "accept",
+        "version": 2,
+        "sigs": 1,
+        "msgLen": 12223,
+        "sizeInactive": "reject:size",
+        "sizeActive": "accept"
+      },
+      "agave": {
+        "framing": "accept",
+        "sanitized": "accept",
+        "version": "V2",
+        "sigs": 1,
+        "msgLen": 12223
+      },
+      "kit": {
+        "result": "accept",
+        "version": 2,
+        "sigs": 1,
+        "msgLen": 12223,
+        "messageDecoderConsumed": 12223,
+        "messageFullyConsumed": true,
+        "missingSigs": 1,
+        "msgErr": null
+      },
+      "web3": {
+        "route": "TransactionV2.from",
+        "limit8192": {
+          "result": "reject",
+          "error": "Transaction too large: 12288 > 8192 bytes"
+        },
+        "limit12288": {
+          "result": "accept",
+          "version": 2,
+          "sigs": 1,
+          "msgLen": 12223
+        }
+      },
+      "firedancer": {
+        "result": "reject"
+      }
+    },
+    {
+      "id": "size-v2-12289",
+      "category": "size-boundary",
+      "bytes": 12289,
+      "supplemental": false,
+      "lean": {
+        "parse": "ok",
+        "sanitize": "ok",
+        "error": null,
+        "structural": "accept",
+        "version": 2,
+        "sigs": 1,
+        "msgLen": 12224,
+        "sizeInactive": "reject:size",
+        "sizeActive": "reject:size"
+      },
+      "agave": {
+        "framing": "accept",
+        "sanitized": "accept",
+        "version": "V2",
+        "sigs": 1,
+        "msgLen": 12224
+      },
+      "kit": {
+        "result": "accept",
+        "version": 2,
+        "sigs": 1,
+        "msgLen": 12224,
+        "messageDecoderConsumed": 12224,
+        "messageFullyConsumed": true,
+        "missingSigs": 1,
+        "msgErr": null
+      },
+      "web3": {
+        "route": "TransactionV2.from",
+        "limit8192": {
+          "result": "reject",
+          "error": "Transaction too large: 12289 > 8192 bytes"
+        },
+        "limit12288": {
+          "result": "reject",
+          "error": "Transaction too large: 12289 > 12288 bytes"
+        }
+      },
+      "firedancer": {
+        "result": "reject"
+      }
+    },
+    {
+      "id": "v2-mldsa44-1-message-8554",
+      "category": "size-boundary",
+      "bytes": 12288,
+      "supplemental": false,
+      "lean": {
+        "parse": "ok",
+        "sanitize": "ok",
+        "error": null,
+        "structural": "accept",
+        "version": 2,
+        "sigs": 1,
+        "msgLen": 8554,
+        "sizeInactive": "reject:size",
+        "sizeActive": "accept"
+      },
+      "agave": {
+        "framing": "accept",
+        "sanitized": "accept",
+        "version": "V2",
+        "sigs": 1,
+        "msgLen": 8554
+      },
+      "kit": {
+        "result": "accept",
+        "version": 2,
+        "sigs": 1,
+        "msgLen": 8554,
+        "messageDecoderConsumed": 8554,
+        "messageFullyConsumed": true,
+        "missingSigs": 0,
+        "msgErr": null
+      },
+      "web3": {
+        "route": "TransactionV2.from",
+        "limit8192": {
+          "result": "reject",
+          "error": "Transaction too large: 12288 > 8192 bytes"
+        },
+        "limit12288": {
+          "result": "accept",
+          "version": 2,
+          "sigs": 1,
+          "msgLen": 8554
+        }
+      },
+      "firedancer": {
+        "result": "reject"
+      }
+    },
+    {
+      "id": "v2-mldsa44-1-message-8555",
+      "category": "size-boundary",
+      "bytes": 12289,
+      "supplemental": false,
+      "lean": {
+        "parse": "ok",
+        "sanitize": "ok",
+        "error": null,
+        "structural": "accept",
+        "version": 2,
+        "sigs": 1,
+        "msgLen": 8555,
+        "sizeInactive": "reject:size",
+        "sizeActive": "reject:size"
+      },
+      "agave": {
+        "framing": "accept",
+        "sanitized": "accept",
+        "version": "V2",
+        "sigs": 1,
+        "msgLen": 8555
+      },
+      "kit": {
+        "result": "accept",
+        "version": 2,
+        "sigs": 1,
+        "msgLen": 8555,
+        "messageDecoderConsumed": 8555,
+        "messageFullyConsumed": true,
+        "missingSigs": 0,
+        "msgErr": null
+      },
+      "web3": {
+        "route": "TransactionV2.from",
+        "limit8192": {
+          "result": "reject",
+          "error": "Transaction too large: 12289 > 8192 bytes"
+        },
+        "limit12288": {
+          "result": "reject",
+          "error": "Transaction too large: 12289 > 12288 bytes"
+        }
+      },
+      "firedancer": {
+        "result": "reject"
+      }
+    },
+    {
+      "id": "v2-mldsa44-1-signers-minimal",
+      "category": "mldsa44-signer-count",
+      "bytes": 3844,
+      "supplemental": false,
+      "lean": {
+        "parse": "ok",
+        "sanitize": "ok",
+        "error": null,
+        "structural": "accept",
+        "version": 2,
+        "sigs": 1,
+        "msgLen": 110,
+        "sizeInactive": "accept",
+        "sizeActive": "accept"
+      },
+      "agave": {
+        "framing": "accept",
+        "sanitized": "accept",
+        "version": "V2",
+        "sigs": 1,
+        "msgLen": 110
+      },
+      "kit": {
+        "result": "accept",
+        "version": 2,
+        "sigs": 1,
+        "msgLen": 110,
+        "messageDecoderConsumed": 110,
+        "messageFullyConsumed": true,
+        "missingSigs": 0,
+        "msgErr": null
+      },
+      "web3": {
+        "route": "TransactionV2.from",
+        "limit8192": {
+          "result": "accept",
+          "version": 2,
+          "sigs": 1,
+          "msgLen": 110
+        },
+        "limit12288": {
+          "result": "accept",
+          "version": 2,
+          "sigs": 1,
+          "msgLen": 110
+        }
+      },
+      "firedancer": {
+        "result": "accept",
+        "version": 2,
+        "sigs": 1,
+        "msgLen": 110
+      }
+    },
+    {
+      "id": "v2-mldsa44-2-signers-minimal",
+      "category": "mldsa44-signer-count",
+      "bytes": 7610,
+      "supplemental": false,
+      "lean": {
+        "parse": "ok",
+        "sanitize": "ok",
+        "error": null,
+        "structural": "accept",
+        "version": 2,
+        "sigs": 2,
+        "msgLen": 142,
+        "sizeInactive": "accept",
+        "sizeActive": "accept"
+      },
+      "agave": {
+        "framing": "accept",
+        "sanitized": "accept",
+        "version": "V2",
+        "sigs": 2,
+        "msgLen": 142
+      },
+      "kit": {
+        "result": "accept",
+        "version": 2,
+        "sigs": 2,
+        "msgLen": 142,
+        "messageDecoderConsumed": 142,
+        "messageFullyConsumed": true,
+        "missingSigs": 0,
+        "msgErr": null
+      },
+      "web3": {
+        "route": "TransactionV2.from",
+        "limit8192": {
+          "result": "accept",
+          "version": 2,
+          "sigs": 2,
+          "msgLen": 142
+        },
+        "limit12288": {
+          "result": "accept",
+          "version": 2,
+          "sigs": 2,
+          "msgLen": 142
+        }
+      },
+      "firedancer": {
+        "result": "accept",
+        "version": 2,
+        "sigs": 2,
+        "msgLen": 142
+      }
+    },
+    {
+      "id": "v2-mldsa44-3-signers-minimal",
+      "category": "mldsa44-signer-count",
+      "bytes": 11376,
+      "supplemental": false,
+      "lean": {
+        "parse": "ok",
+        "sanitize": "ok",
+        "error": null,
+        "structural": "accept",
+        "version": 2,
+        "sigs": 3,
+        "msgLen": 174,
+        "sizeInactive": "reject:size",
+        "sizeActive": "accept"
+      },
+      "agave": {
+        "framing": "accept",
+        "sanitized": "accept",
+        "version": "V2",
+        "sigs": 3,
+        "msgLen": 174
+      },
+      "kit": {
+        "result": "accept",
+        "version": 2,
+        "sigs": 3,
+        "msgLen": 174,
+        "messageDecoderConsumed": 174,
+        "messageFullyConsumed": true,
+        "missingSigs": 0,
+        "msgErr": null
+      },
+      "web3": {
+        "route": "TransactionV2.from",
+        "limit8192": {
+          "result": "reject",
+          "error": "Transaction too large: 11376 > 8192 bytes"
+        },
+        "limit12288": {
+          "result": "accept",
+          "version": 2,
+          "sigs": 3,
+          "msgLen": 174
+        }
+      },
+      "firedancer": {
+        "result": "reject"
+      }
+    },
+    {
+      "id": "v2-mldsa44-4-signers-minimal",
+      "category": "mldsa44-signer-count",
+      "bytes": 15142,
+      "supplemental": false,
+      "lean": {
+        "parse": "ok",
+        "sanitize": "ok",
+        "error": null,
+        "structural": "accept",
+        "version": 2,
+        "sigs": 4,
+        "msgLen": 206,
+        "sizeInactive": "reject:size",
+        "sizeActive": "reject:size"
+      },
+      "agave": {
+        "framing": "accept",
+        "sanitized": "accept",
+        "version": "V2",
+        "sigs": 4,
+        "msgLen": 206
+      },
+      "kit": {
+        "result": "accept",
+        "version": 2,
+        "sigs": 4,
+        "msgLen": 206,
+        "messageDecoderConsumed": 206,
+        "messageFullyConsumed": true,
+        "missingSigs": 0,
+        "msgErr": null
+      },
+      "web3": {
+        "route": "TransactionV2.from",
+        "limit8192": {
+          "result": "reject",
+          "error": "Transaction too large: 15142 > 8192 bytes"
+        },
+        "limit12288": {
+          "result": "reject",
+          "error": "Transaction too large: 15142 > 12288 bytes"
+        }
+      },
+      "firedancer": {
+        "result": "reject"
+      }
+    },
+    {
+      "id": "v2-mldsa44-2-signers-at-12288",
+      "category": "mldsa44-signer-count",
+      "bytes": 12288,
+      "supplemental": false,
+      "lean": {
+        "parse": "ok",
+        "sanitize": "ok",
+        "error": null,
+        "structural": "accept",
+        "version": 2,
+        "sigs": 2,
+        "msgLen": 4820,
+        "sizeInactive": "reject:size",
+        "sizeActive": "accept"
+      },
+      "agave": {
+        "framing": "accept",
+        "sanitized": "accept",
+        "version": "V2",
+        "sigs": 2,
+        "msgLen": 4820
+      },
+      "kit": {
+        "result": "accept",
+        "version": 2,
+        "sigs": 2,
+        "msgLen": 4820,
+        "messageDecoderConsumed": 4820,
+        "messageFullyConsumed": true,
+        "missingSigs": 0,
+        "msgErr": null
+      },
+      "web3": {
+        "route": "TransactionV2.from",
+        "limit8192": {
+          "result": "reject",
+          "error": "Transaction too large: 12288 > 8192 bytes"
+        },
+        "limit12288": {
+          "result": "accept",
+          "version": 2,
+          "sigs": 2,
+          "msgLen": 4820
+        }
+      },
+      "firedancer": {
+        "result": "reject"
+      }
+    },
+    {
+      "id": "v2-mldsa44-3-signers-at-12288",
+      "category": "mldsa44-signer-count",
+      "bytes": 12288,
+      "supplemental": false,
+      "lean": {
+        "parse": "ok",
+        "sanitize": "ok",
+        "error": null,
+        "structural": "accept",
+        "version": 2,
+        "sigs": 3,
+        "msgLen": 1086,
+        "sizeInactive": "reject:size",
+        "sizeActive": "accept"
+      },
+      "agave": {
+        "framing": "accept",
+        "sanitized": "accept",
+        "version": "V2",
+        "sigs": 3,
+        "msgLen": 1086
+      },
+      "kit": {
+        "result": "accept",
+        "version": 2,
+        "sigs": 3,
+        "msgLen": 1086,
+        "messageDecoderConsumed": 1086,
+        "messageFullyConsumed": true,
+        "missingSigs": 0,
+        "msgErr": null
+      },
+      "web3": {
+        "route": "TransactionV2.from",
+        "limit8192": {
+          "result": "reject",
+          "error": "Transaction too large: 12288 > 8192 bytes"
+        },
+        "limit12288": {
+          "result": "accept",
+          "version": 2,
+          "sigs": 3,
+          "msgLen": 1086
+        }
+      },
+      "firedancer": {
+        "result": "reject"
+      }
+    },
+    {
+      "id": "live-edgenet-slot-2118255-v2",
+      "category": "live-fixture",
+      "bytes": 4126,
+      "supplemental": false,
+      "lean": {
+        "parse": "ok",
+        "sanitize": "ok",
+        "error": null,
+        "structural": "accept",
+        "version": 2,
+        "sigs": 1,
+        "msgLen": 392,
+        "sizeInactive": "accept",
+        "sizeActive": "accept"
+      },
+      "agave": {
+        "framing": "accept",
+        "sanitized": "accept",
+        "version": "V2",
+        "sigs": 1,
+        "msgLen": 392
+      },
+      "kit": {
+        "result": "accept",
+        "version": 2,
+        "sigs": 1,
+        "msgLen": 392,
+        "messageDecoderConsumed": 392,
+        "messageFullyConsumed": true,
+        "missingSigs": 0,
+        "msgErr": null
+      },
+      "web3": {
+        "route": "TransactionV2.from",
+        "limit8192": {
+          "result": "accept",
+          "version": 2,
+          "sigs": 1,
+          "msgLen": 392
+        },
+        "limit12288": {
+          "result": "accept",
+          "version": 2,
+          "sigs": 1,
+          "msgLen": 392
+        }
+      },
+      "firedancer": {
+        "result": "accept",
+        "version": 2,
+        "sigs": 1,
+        "msgLen": 392
+      }
+    },
+    {
+      "id": "live-trailing-byte",
+      "category": "supplemental-live-mutation",
+      "bytes": 4127,
+      "supplemental": true,
+      "lean": {
+        "result": "not-run",
+        "note": "supplemental probe; expected from spec"
+      },
+      "agave": {
+        "framing": "reject",
+        "sanitized": "reject",
+        "version": null,
+        "sigs": null,
+        "msgLen": null
+      },
+      "kit": {
+        "result": "reject",
+        "error": "Found 1 unexpected bytes after the typed signatures of a v2 transaction. Typed signatures must end at the end of the transaction."
+      },
+      "web3": {
+        "route": "TransactionV2.from",
+        "limit8192": {
+          "result": "reject",
+          "error": "Found 1 trailing bytes after the typed signatures"
+        },
+        "limit12288": {
+          "result": "reject",
+          "error": "Found 1 trailing bytes after the typed signatures"
+        }
+      },
+      "firedancer": {
+        "result": "reject"
+      }
+    },
+    {
+      "id": "live-truncated-signature",
+      "category": "supplemental-live-mutation",
+      "bytes": 4125,
+      "supplemental": true,
+      "lean": {
+        "result": "not-run",
+        "note": "supplemental probe; expected from spec"
+      },
+      "agave": {
+        "framing": "reject",
+        "sanitized": "reject",
+        "version": null,
+        "sigs": null,
+        "msgLen": null
+      },
+      "kit": {
+        "result": "reject",
+        "error": "Codec [typedSignature] expected 3734 bytes, got 3733."
+      },
+      "web3": {
+        "route": "TransactionV2.from",
+        "limit8192": {
+          "result": "reject",
+          "error": "Typed signature 0 is truncated"
+        },
+        "limit12288": {
+          "result": "reject",
+          "error": "Typed signature 0 is truncated"
+        }
+      },
+      "firedancer": {
+        "result": "reject"
+      }
+    },
+    {
+      "id": "live-unknown-scheme-0x02",
+      "category": "supplemental-live-mutation",
+      "bytes": 4126,
+      "supplemental": true,
+      "lean": {
+        "result": "not-run",
+        "note": "supplemental probe; expected from spec"
+      },
+      "agave": {
+        "framing": "reject",
+        "sanitized": "reject",
+        "version": null,
+        "sigs": null,
+        "msgLen": null
+      },
+      "kit": {
+        "result": "reject",
+        "error": "Typed signature scheme 2 is not supported. Kit supports Ed25519 (0) and ML-DSA-44 (1) typed signatures."
+      },
+      "web3": {
+        "route": "TransactionV2.from",
+        "limit8192": {
+          "result": "reject",
+          "error": "Typed signature 0 has unknown signature scheme 0x02"
+        },
+        "limit12288": {
+          "result": "reject",
+          "error": "Typed signature 0 has unknown signature scheme 0x02"
+        }
+      },
+      "firedancer": {
+        "result": "reject"
+      }
+    },
+    {
+      "id": "live-relabelled-v1",
+      "category": "supplemental-live-mutation",
+      "bytes": 4126,
+      "supplemental": true,
+      "lean": {
+        "result": "not-run",
+        "note": "supplemental probe; expected from spec"
+      },
+      "agave": {
+        "framing": "reject",
+        "sanitized": "reject",
+        "version": null,
+        "sigs": null,
+        "msgLen": null
+      },
+      "kit": {
+        "result": "accept",
+        "version": 1,
+        "sigs": 1,
+        "msgLen": 4062,
+        "messageDecoderConsumed": 392,
+        "messageFullyConsumed": false,
+        "missingSigs": 0,
+        "msgErr": null
+      },
+      "web3": {
+        "route": "VersionedTransaction.deserialize",
+        "result": {
+          "result": "reject",
+          "error": "This decoder expected a byte array of exactly 392 bytes, but 3670 unexpected excess bytes remained after decoding. Are you sure that you hav"
+        }
+      },
+      "firedancer": {
+        "result": "reject"
+      }
+    }
+  ]
+}

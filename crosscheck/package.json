@@ -1,0 +1,9 @@
+{
+  "name": "txv2-diff-js",
+  "private": true,
+  "type": "module",
+  "description": "Preview JS SDKs used by txv2-diff",
+  "dependencies": {
+    "@solana/web3.js": "4.0.0-experimental-20261223183733"
+  }
+}

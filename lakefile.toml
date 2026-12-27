@@ -1,0 +1,10 @@
+name = "txv2-lean"
+version = "0.1.0"
+defaultTargets = ["TxV2Lean", "txv2-vectors"]
+
+[[lean_lib]]
+name = "TxV2Lean"
+
+[[lean_exe]]
+name = "txv2-vectors"
+root = "Main"

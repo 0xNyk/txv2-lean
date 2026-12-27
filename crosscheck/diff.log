@@ -1,0 +1,262 @@
+txv2-diff differential log
+kit 8.7.0-experimental-20261222145545 | web3.js 4.0.0-experimental-20261223183733 | agave-transaction-view 10.1.0 @ c166a83a | firedancer PR #13202 @ d6512209
+rows: 39 transaction vectors + 4 supplemental live-fixture mutations
+
+== hdr-v1-minimal (174 B, header)
+  lean      : accept (parse ok, sanitize ok; size inactive accept, active accept) v1 sigs 1 msg 110
+  agave     : framing accept, sanitized accept V1 sigs 1 msg 110
+  kit       : accept v1 sigs 1 msg 110 [1 signature(s) read as missing: zero bytes]
+  web3.js   : VersionedTransaction.deserialize: accept v1 sigs 1 reserializes-same
+  firedancer: accept v1 sigs 1 msg 110
+== hdr-v2-ed25519-minimal (175 B, header)
+  lean      : accept (parse ok, sanitize ok; size inactive accept, active accept) v2 sigs 1 msg 110
+  agave     : framing accept, sanitized accept V2 sigs 1 msg 110
+  kit       : accept v2 sigs 1 msg 110 [1 signature(s) read as missing: zero bytes]
+  web3.js   : TransactionV2.from: @8192 accept msg 110 sigs 1 | @12288 accept msg 110 sigs 1
+  firedancer: accept v2 sigs 1 msg 110
+== hdr-v2-mldsa44-minimal (3844 B, header)
+  lean      : accept (parse ok, sanitize ok; size inactive accept, active accept) v2 sigs 1 msg 110
+  agave     : framing accept, sanitized accept V2 sigs 1 msg 110
+  kit       : accept v2 sigs 1 msg 110
+  web3.js   : TransactionV2.from: @8192 accept msg 110 sigs 1 | @12288 accept msg 110 sigs 1
+  firedancer: accept v2 sigs 1 msg 110
+== hdr-v1-config-mask-0x1f (200 B, header)
+  lean      : reject (parse ok, sanitize heapSizeInvalid; size inactive reject:sanitize:heapSizeInvalid, active reject:sanitize:heapSizeInvalid) v1 sigs 1 msg 136
+  agave     : framing accept, sanitized accept V1 sigs 1 msg 136
+  kit       : accept v1 sigs 1 msg 136 [1 signature(s) read as missing: zero bytes]
+  web3.js   : VersionedTransaction.deserialize: accept v1 sigs 1 reserializes-same
+  firedancer: reject
+== hdr-v2-config-mask-0x1c (200 B, header)
+  lean      : reject (parse ok, sanitize heapSizeInvalid; size inactive reject:sanitize:heapSizeInvalid, active reject:sanitize:heapSizeInvalid) v2 sigs 1 msg 135
+  agave     : framing accept, sanitized accept V2 sigs 1 msg 135
+  kit       : accept v2 sigs 1 msg 135 [1 signature(s) read as missing: zero bytes]
+  web3.js   : TransactionV2.from: @8192 accept msg 135 sigs 1 | @12288 accept msg 135 sigs 1
+  firedancer: reject
+== hdr-empty (0 B, header)
+  lean      : reject (parse error:empty, sanitize -; size inactive reject:parse:empty, active reject:parse:empty)
+  agave     : framing reject, sanitized reject
+  kit       : reject: Transaction bytes are empty, so no transaction can be decoded
+  web3.js   : VersionedTransaction.deserialize: reject: Codec [u8] cannot decode empty byte arrays.
+  firedancer: reject
+== hdr-legacy-first-byte-0x01 (3 B, header)
+  lean      : reject (parse error:legacyOrV0, sanitize -; size inactive reject:parse:legacyOrV0, active reject:parse:legacyOrV0)
+  agave     : framing reject, sanitized reject
+  kit       : reject: Codec [fixCodecSize] expected 64 bytes, got 2.
+  web3.js   : VersionedTransaction.deserialize: reject: Codec [fixCodecSize] expected 64 bytes, got 2.
+  firedancer: reject
+== hdr-version-0x80 (174 B, header)
+  lean      : reject (parse error:unknownVersion, sanitize -; size inactive reject:parse:unknownVersion, active reject:parse:unknownVersion)
+  agave     : framing reject, sanitized reject
+  kit       : reject: Transaction version 0 must be encoded with signatures first. This transaction was encoded with first byte 128, which is expected to be a sig
+  web3.js   : VersionedTransaction.deserialize: reject: Version 0 transactions must be serialized signatures first
+  firedancer: reject
+== hdr-version-0x83 (174 B, header)
+  lean      : reject (parse error:unknownVersion, sanitize -; size inactive reject:parse:unknownVersion, active reject:parse:unknownVersion)
+  agave     : framing reject, sanitized reject
+  kit       : reject: This version of Kit does not support decoding transactions with version 3. The current max supported version is 2.
+  web3.js   : VersionedTransaction.deserialize: reject: Invalid transaction discriminator 131
+  firedancer: reject
+== hdr-version-0xff (175 B, header)
+  lean      : reject (parse error:unknownVersion, sanitize -; size inactive reject:parse:unknownVersion, active reject:parse:unknownVersion)
+  agave     : framing reject, sanitized reject
+  kit       : reject: This version of Kit does not support decoding transactions with version 127. The current max supported version is 2.
+  web3.js   : VersionedTransaction.deserialize: reject: Invalid transaction discriminator 255
+  firedancer: reject
+== hdr-v1-fee-payer-readonly (174 B, header)
+  lean      : reject (parse ok, sanitize feePayerReadonly; size inactive reject:sanitize:feePayerReadonly, active reject:sanitize:feePayerReadonly) v1 sigs 1 msg 110
+  agave     : framing accept, sanitized reject V1 sigs 1 msg 110
+  kit       : accept v1 sigs 1 msg 110 [1 signature(s) read as missing: zero bytes]
+  web3.js   : VersionedTransaction.deserialize: accept v1 sigs 1 reserializes-same
+  firedancer: reject
+== hdr-v2-zero-required-signatures (110 B, header)
+  lean      : reject (parse ok, sanitize zeroRequiredSignatures; size inactive reject:sanitize:zeroRequiredSignatures, active reject:sanitize:zeroRequiredSignatures) v2 sigs 0 msg 110
+  agave     : framing accept, sanitized reject V2 sigs 0 msg 110
+  kit       : accept v2 sigs 0 msg 110
+  web3.js   : TransactionV2.from: @8192 reject: v2 transactions require 1 to 12 signers but found 0 | @12288 reject: v2 transactions require 1 to 12 signers but found 0
+  firedancer: reject
+== hdr-v1-addresses-too-few (300 B, header)
+  lean      : reject (parse ok, sanitize addressCountTooSmall; size inactive reject:sanitize:addressCountTooSmall, active reject:sanitize:addressCountTooSmall) v1 sigs 2 msg 172
+  agave     : framing accept, sanitized reject V1 sigs 2 msg 172
+  kit       : accept v1 sigs 2 msg 172 [2 signature(s) read as missing: zero bytes]
+  web3.js   : VersionedTransaction.deserialize: accept v1 sigs 2 reserializes-same
+  firedancer: reject
+== hdr-v1-13-signers (1400 B, header)
+  lean      : reject (parse ok, sanitize tooManySignatures; size inactive reject:sanitize:tooManySignatures, active reject:sanitize:tooManySignatures) v1 sigs 13 msg 568
+  agave     : framing accept, sanitized accept V1 sigs 13 msg 568
+  kit       : accept v1 sigs 13 msg 568 [13 signature(s) read as missing: zero bytes]
+  web3.js   : VersionedTransaction.deserialize: accept v1 sigs 13 reserializes-same
+  firedancer: reject
+== hdr-v1-config-mask-bit0-only (200 B, header)
+  lean      : reject (parse ok, sanitize configMaskInvalid; size inactive reject:sanitize:configMaskInvalid, active reject:sanitize:configMaskInvalid) v1 sigs 1 msg 136
+  agave     : framing reject, sanitized reject
+  kit       : accept v1 sigs 1 msg 136 [message decoder consumed null of 136] [1 signature(s) read as missing: zero bytes]
+  web3.js   : VersionedTransaction.deserialize: reject: Invalid transaction config mask: 1. Bits 0 and 1 must match (both set or both unset)
+  firedancer: reject
+== hdr-v2-config-mask-reserved-bit5 (200 B, header)
+  lean      : reject (parse ok, sanitize configMaskInvalid; size inactive reject:sanitize:configMaskInvalid, active reject:sanitize:configMaskInvalid) v2 sigs 1 msg 135
+  agave     : framing reject, sanitized reject
+  kit       : reject: Codec [typedSignature] expected 3734 bytes, got 90.
+  web3.js   : TransactionV2.from: @8192 reject: Unexpected bits set in the transaction config mask | @12288 reject: Unexpected bits set in the transaction config mask
+  firedancer: reject
+== hdr-v1-truncated-prefix (20 B, header)
+  lean      : reject (parse error:truncatedMessage, sanitize -; size inactive reject:parse:truncatedMessage, active reject:parse:truncatedMessage)
+  agave     : framing reject, sanitized reject
+  kit       : reject: The provided transaction bytes expect that there should be 1 signatures, but the bytes are not long enough to contain a transaction message 
+  web3.js   : VersionedTransaction.deserialize: reject: Transaction is too short for the number of signatures it requires
+  firedancer: reject
+== hdr-v1-truncated-signature (173 B, header)
+  lean      : reject (parse error:truncatedSignatures, sanitize -; size inactive reject:parse:truncatedSignatures, active reject:parse:truncatedSignatures)
+  agave     : framing reject, sanitized reject
+  kit       : accept v1 sigs 1 msg 109 [message decoder consumed null of 109] [1 signature(s) read as missing: zero bytes]
+  web3.js   : VersionedTransaction.deserialize: reject: Codec [u16] expected 2 bytes, got 1.
+  firedancer: reject
+== hdr-v1-trailing-byte (175 B, header)
+  lean      : reject (parse error:trailingBytes, sanitize -; size inactive reject:parse:trailingBytes, active reject:parse:trailingBytes)
+  agave     : framing reject, sanitized reject
+  kit       : accept v1 sigs 1 msg 111 [message decoder consumed 110 of 111] [1 signature(s) read as missing: zero bytes]
+  web3.js   : VersionedTransaction.deserialize: reject: This decoder expected a byte array of exactly 110 bytes, but 1 unexpected excess bytes remained after decoding. Are you sure that you have c
+  firedancer: reject
+== hdr-v2-trailing-byte (3845 B, header)
+  lean      : reject (parse error:trailingBytes, sanitize -; size inactive reject:parse:trailingBytes, active reject:parse:trailingBytes)
+  agave     : framing reject, sanitized reject
+  kit       : reject: Found 1 unexpected bytes after the typed signatures of a v2 transaction. Typed signatures must end at the end of the transaction.
+  web3.js   : TransactionV2.from: @8192 reject: Found 1 trailing bytes after the typed signatures | @12288 reject: Found 1 trailing bytes after the typed signatures
+  firedancer: reject
+== hdr-v2-truncated-mldsa44 (3843 B, header)
+  lean      : reject (parse error:truncatedSignatures, sanitize -; size inactive reject:parse:truncatedSignatures, active reject:parse:truncatedSignatures)
+  agave     : framing reject, sanitized reject
+  kit       : reject: Codec [typedSignature] expected 3734 bytes, got 3733.
+  web3.js   : TransactionV2.from: @8192 reject: Typed signature 0 is truncated | @12288 reject: Typed signature 0 is truncated
+  firedancer: reject
+== hdr-v2-unknown-scheme-0x02 (175 B, header)
+  lean      : reject (parse error:unknownScheme, sanitize -; size inactive reject:parse:unknownScheme, active reject:parse:unknownScheme)
+  agave     : framing reject, sanitized reject
+  kit       : reject: Typed signature scheme 2 is not supported. Kit supports Ed25519 (0) and ML-DSA-44 (1) typed signatures.
+  web3.js   : TransactionV2.from: @8192 reject: Typed signature 0 has unknown signature scheme 0x02 | @12288 reject: Typed signature 0 has unknown signature scheme 0x02
+  firedancer: reject
+== size-v1-8192 (8192 B, size-boundary)
+  lean      : accept (parse ok, sanitize ok; size inactive accept, active accept) v1 sigs 1 msg 8128
+  agave     : framing accept, sanitized accept V1 sigs 1 msg 8128
+  kit       : accept v1 sigs 1 msg 8128 [1 signature(s) read as missing: zero bytes]
+  web3.js   : VersionedTransaction.deserialize: accept v1 sigs 1 reserializes-same
+  firedancer: accept v1 sigs 1 msg 8128
+== size-v1-8193 (8193 B, size-boundary)
+  lean      : accept (parse ok, sanitize ok; size inactive reject:size, active accept) v1 sigs 1 msg 8129
+  agave     : framing accept, sanitized accept V1 sigs 1 msg 8129
+  kit       : accept v1 sigs 1 msg 8129 [1 signature(s) read as missing: zero bytes]
+  web3.js   : VersionedTransaction.deserialize: accept v1 sigs 1 reserializes-same
+  firedancer: reject
+== size-v1-12288 (12288 B, size-boundary)
+  lean      : accept (parse ok, sanitize ok; size inactive reject:size, active accept) v1 sigs 1 msg 12224
+  agave     : framing accept, sanitized accept V1 sigs 1 msg 12224
+  kit       : accept v1 sigs 1 msg 12224 [1 signature(s) read as missing: zero bytes]
+  web3.js   : VersionedTransaction.deserialize: accept v1 sigs 1 reserializes-same
+  firedancer: reject
+== size-v1-12289 (12289 B, size-boundary)
+  lean      : accept (parse ok, sanitize ok; size inactive reject:size, active reject:size) v1 sigs 1 msg 12225
+  agave     : framing accept, sanitized accept V1 sigs 1 msg 12225
+  kit       : accept v1 sigs 1 msg 12225 [1 signature(s) read as missing: zero bytes]
+  web3.js   : VersionedTransaction.deserialize: accept v1 sigs 1 reserializes-same
+  firedancer: reject
+== size-v2-8192 (8192 B, size-boundary)
+  lean      : accept (parse ok, sanitize ok; size inactive accept, active accept) v2 sigs 1 msg 8127
+  agave     : framing accept, sanitized accept V2 sigs 1 msg 8127
+  kit       : accept v2 sigs 1 msg 8127 [1 signature(s) read as missing: zero bytes]
+  web3.js   : TransactionV2.from: @8192 accept msg 8127 sigs 1 | @12288 accept msg 8127 sigs 1
+  firedancer: accept v2 sigs 1 msg 8127
+== size-v2-8193 (8193 B, size-boundary)
+  lean      : accept (parse ok, sanitize ok; size inactive reject:size, active accept) v2 sigs 1 msg 8128
+  agave     : framing accept, sanitized accept V2 sigs 1 msg 8128
+  kit       : accept v2 sigs 1 msg 8128 [1 signature(s) read as missing: zero bytes]
+  web3.js   : TransactionV2.from: @8192 reject: Transaction too large: 8193 > 8192 bytes | @12288 accept msg 8128 sigs 1
+  firedancer: reject
+== size-v2-12288 (12288 B, size-boundary)
+  lean      : accept (parse ok, sanitize ok; size inactive reject:size, active accept) v2 sigs 1 msg 12223
+  agave     : framing accept, sanitized accept V2 sigs 1 msg 12223
+  kit       : accept v2 sigs 1 msg 12223 [1 signature(s) read as missing: zero bytes]
+  web3.js   : TransactionV2.from: @8192 reject: Transaction too large: 12288 > 8192 bytes | @12288 accept msg 12223 sigs 1
+  firedancer: reject
+== size-v2-12289 (12289 B, size-boundary)
+  lean      : accept (parse ok, sanitize ok; size inactive reject:size, active reject:size) v2 sigs 1 msg 12224
+  agave     : framing accept, sanitized accept V2 sigs 1 msg 12224
+  kit       : accept v2 sigs 1 msg 12224 [1 signature(s) read as missing: zero bytes]
+  web3.js   : TransactionV2.from: @8192 reject: Transaction too large: 12289 > 8192 bytes | @12288 reject: Transaction too large: 12289 > 12288 bytes
+  firedancer: reject
+== v2-mldsa44-1-message-8554 (12288 B, size-boundary)
+  lean      : accept (parse ok, sanitize ok; size inactive reject:size, active accept) v2 sigs 1 msg 8554
+  agave     : framing accept, sanitized accept V2 sigs 1 msg 8554
+  kit       : accept v2 sigs 1 msg 8554
+  web3.js   : TransactionV2.from: @8192 reject: Transaction too large: 12288 > 8192 bytes | @12288 accept msg 8554 sigs 1
+  firedancer: reject
+== v2-mldsa44-1-message-8555 (12289 B, size-boundary)
+  lean      : accept (parse ok, sanitize ok; size inactive reject:size, active reject:size) v2 sigs 1 msg 8555
+  agave     : framing accept, sanitized accept V2 sigs 1 msg 8555
+  kit       : accept v2 sigs 1 msg 8555
+  web3.js   : TransactionV2.from: @8192 reject: Transaction too large: 12289 > 8192 bytes | @12288 reject: Transaction too large: 12289 > 12288 bytes
+  firedancer: reject
+== v2-mldsa44-1-signers-minimal (3844 B, mldsa44-signer-count)
+  lean      : accept (parse ok, sanitize ok; size inactive accept, active accept) v2 sigs 1 msg 110
+  agave     : framing accept, sanitized accept V2 sigs 1 msg 110
+  kit       : accept v2 sigs 1 msg 110
+  web3.js   : TransactionV2.from: @8192 accept msg 110 sigs 1 | @12288 accept msg 110 sigs 1
+  firedancer: accept v2 sigs 1 msg 110
+== v2-mldsa44-2-signers-minimal (7610 B, mldsa44-signer-count)
+  lean      : accept (parse ok, sanitize ok; size inactive accept, active accept) v2 sigs 2 msg 142
+  agave     : framing accept, sanitized accept V2 sigs 2 msg 142
+  kit       : accept v2 sigs 2 msg 142
+  web3.js   : TransactionV2.from: @8192 accept msg 142 sigs 2 | @12288 accept msg 142 sigs 2
+  firedancer: accept v2 sigs 2 msg 142
+== v2-mldsa44-3-signers-minimal (11376 B, mldsa44-signer-count)
+  lean      : accept (parse ok, sanitize ok; size inactive reject:size, active accept) v2 sigs 3 msg 174
+  agave     : framing accept, sanitized accept V2 sigs 3 msg 174
+  kit       : accept v2 sigs 3 msg 174
+  web3.js   : TransactionV2.from: @8192 reject: Transaction too large: 11376 > 8192 bytes | @12288 accept msg 174 sigs 3
+  firedancer: reject
+== v2-mldsa44-4-signers-minimal (15142 B, mldsa44-signer-count)
+  lean      : accept (parse ok, sanitize ok; size inactive reject:size, active reject:size) v2 sigs 4 msg 206
+  agave     : framing accept, sanitized accept V2 sigs 4 msg 206
+  kit       : accept v2 sigs 4 msg 206
+  web3.js   : TransactionV2.from: @8192 reject: Transaction too large: 15142 > 8192 bytes | @12288 reject: Transaction too large: 15142 > 12288 bytes
+  firedancer: reject
+== v2-mldsa44-2-signers-at-12288 (12288 B, mldsa44-signer-count)
+  lean      : accept (parse ok, sanitize ok; size inactive reject:size, active accept) v2 sigs 2 msg 4820
+  agave     : framing accept, sanitized accept V2 sigs 2 msg 4820
+  kit       : accept v2 sigs 2 msg 4820
+  web3.js   : TransactionV2.from: @8192 reject: Transaction too large: 12288 > 8192 bytes | @12288 accept msg 4820 sigs 2
+  firedancer: reject
+== v2-mldsa44-3-signers-at-12288 (12288 B, mldsa44-signer-count)
+  lean      : accept (parse ok, sanitize ok; size inactive reject:size, active accept) v2 sigs 3 msg 1086
+  agave     : framing accept, sanitized accept V2 sigs 3 msg 1086
+  kit       : accept v2 sigs 3 msg 1086
+  web3.js   : TransactionV2.from: @8192 reject: Transaction too large: 12288 > 8192 bytes | @12288 accept msg 1086 sigs 3
+  firedancer: reject
+== live-edgenet-slot-2118255-v2 (4126 B, live-fixture)
+  lean      : accept (parse ok, sanitize ok; size inactive accept, active accept) v2 sigs 1 msg 392
+  agave     : framing accept, sanitized accept V2 sigs 1 msg 392
+  kit       : accept v2 sigs 1 msg 392
+  web3.js   : TransactionV2.from: @8192 accept msg 392 sigs 1 | @12288 accept msg 392 sigs 1
+  firedancer: accept v2 sigs 1 msg 392
+== live-trailing-byte (4127 B, supplemental-live-mutation)
+  lean      : not-run
+  agave     : framing reject, sanitized reject
+  kit       : reject: Found 1 unexpected bytes after the typed signatures of a v2 transaction. Typed signatures must end at the end of the transaction.
+  web3.js   : TransactionV2.from: @8192 reject: Found 1 trailing bytes after the typed signatures | @12288 reject: Found 1 trailing bytes after the typed signatures
+  firedancer: reject
+== live-truncated-signature (4125 B, supplemental-live-mutation)
+  lean      : not-run
+  agave     : framing reject, sanitized reject
+  kit       : reject: Codec [typedSignature] expected 3734 bytes, got 3733.
+  web3.js   : TransactionV2.from: @8192 reject: Typed signature 0 is truncated | @12288 reject: Typed signature 0 is truncated
+  firedancer: reject
+== live-unknown-scheme-0x02 (4126 B, supplemental-live-mutation)
+  lean      : not-run
+  agave     : framing reject, sanitized reject
+  kit       : reject: Typed signature scheme 2 is not supported. Kit supports Ed25519 (0) and ML-DSA-44 (1) typed signatures.
+  web3.js   : TransactionV2.from: @8192 reject: Typed signature 0 has unknown signature scheme 0x02 | @12288 reject: Typed signature 0 has unknown signature scheme 0x02
+  firedancer: reject
+== live-relabelled-v1 (4126 B, supplemental-live-mutation)
+  lean      : not-run
+  agave     : framing reject, sanitized reject
+  kit       : accept v1 sigs 1 msg 4062 [message decoder consumed 392 of 4062]
+  web3.js   : VersionedTransaction.deserialize: reject: This decoder expected a byte array of exactly 392 bytes, but 3670 unexpected excess bytes remained after decoding. Are you sure that you hav
+  firedancer: reject

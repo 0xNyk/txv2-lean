@@ -1,0 +1,24 @@
+# Lean build output
+.lake/
+
+# Rust build output and fetched dependency checkouts
+crosscheck/target/
+crosscheck/.deps/
+crosscheck/firedancer/.deps/
+
+# Compiled C harness
+crosscheck/firedancer/fd_harness
+*.o
+
+# JS dependencies
+node_modules/
+
+# Generated intermediate inputs
+crosscheck/diff-agave-input.json
+*.tsv
+
+# Local copies of upstream sources (fetched by crosscheck/fetch-deps.sh)
+crosscheck/firedancer/tree/
+crosscheck/firedancer/src/
+crosscheck/firedancer/base_fd_txn_parse.c
+crosscheck/firedancer/pr13202.diff
