@@ -1,6 +1,6 @@
 # txv2-lean
 
-Lean 4 formal model of the transaction v1 / v2 wire format, with kernel-checked size bounds for SIMD-0791, entry-leaf byte accounting for SIMD-0792, a deterministic conformance-vector generator, and `txv2-diff`, a differential runner that replays the vectors through four implementations:
+Lean 4 model of the Solana transaction v1 ([SIMD-0385](https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0385-transaction-v1.md)) and v2 ([SIMD-0759](https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0759-typed-transaction-signers.md), merged in PR #759) wire format. The Lean kernel checks a decode-after-encode round trip for every well-formed v1/v2 transaction, the SIMD-0791 size bounds for ML-DSA-44 signers, and the SIMD-0792 entry-leaf byte accounting. A deterministic generator emits 55 conformance vectors, and `txv2-diff` replays the 39 transaction vectors through four implementations:
 
 | Implementation | Version |
 | --- | --- |
@@ -9,6 +9,37 @@ Lean 4 formal model of the transaction v1 / v2 wire format, with kernel-checked 
 | Firedancer | `fd_txn_parse` from PR #13202, head `d6512209` (draft, unmerged) |
 | `@solana/kit` | `8.7.0-experimental-20261222145545` |
 | `@solana/web3.js` | `4.0.0-experimental-20261223183733` |
+
+## Verification receipt
+
+| Check | Result |
+| --- | --- |
+| Toolchain | Lean 4.36.0, pinned in `lean-toolchain`. No Mathlib, no dependencies |
+| `lake build` | succeeds, 0 warnings |
+| Theorems | 79: 35 in `Format.lean`, 27 in `Simd0791.lean`, 17 in `Simd0792.lean` |
+| `sorry` | 0 |
+| `#print axioms` (`Audit.lean`, covers all 79) | 32 depend on no axioms; 9 on `propext`; 19 on `propext`, `Quot.sound`; 19 on `propext`, `Classical.choice`, `Quot.sound`. No `sorryAx`, no custom axioms |
+| Conformance vectors | 55 in `vectors/conformance.json`, all match their expected outcome; reruns are byte-identical |
+
+Reproduce:
+
+```bash
+lake build                 # 0 warnings
+lake exe txv2-vectors      # writes vectors/conformance.json; fails if any vector misses its expected outcome
+lake env lean Audit.lean   # #print axioms for all 79 theorems
+```
+
+| Area | What is proved | Key theorems |
+| --- | --- | --- |
+| Wire format | For every well-formed v1 or v2 transaction, `decodeTransaction (encodeTransaction tx) = ok tx` | `decode_encode_transaction` |
+| compact-u16 | Decoding the canonical compact-u16 encoding of any u16 recovers the value (legacy/v0 length prefix only) | `compact_roundtrip` |
+| SIMD-0791 | No v2 transaction with 4+ ML-DSA-44 signers fits in 12,288 bytes; none with 3+ fits in 8,192 bytes | `no_v2_with_four_or_more_mldsa44_fits_12288`, `no_v2_with_three_or_more_mldsa44_fits_8192` |
+| SIMD-0791 | Every row of the SIMD-0791 conformance table, for v1 and v2, SIMD-0791 inactive and active | `conformance_8192`, `conformance_8193`, `conformance_12288`, `conformance_12289`, `conformance_legacy_v0` |
+| SIMD-0792 | Exactly one entry leaf per transaction, and every leaf preimage is 33 bytes | `one_leaf_per_transaction`, `new_leaf_bytes_constant` |
+
+Full theorem list: [Theorems](#theorems). Scope: wire format, structural sanitization and byte accounting. Signature verification, signer address derivation, and the blake3/sha256 hashes are not modeled. See [Scope and limits](#scope-and-limits).
+
+Mainnet measurements behind the SIMD-0791 and SIMD-0792 work: [solpq.xyz](https://solpq.xyz).
 
 ## Differential results
 
@@ -74,7 +105,7 @@ node txv2-diff.mjs         # writes diff.log and diff-results.json
 | Source | Pin | Used for |
 | --- | --- | --- |
 | SIMD-0385 Transaction V1 Format | solana-improvement-documents | v1 layout, version byte 129, header rules, config mask, heap size, constraints (12 signatures, 64 instructions) |
-| SIMD-0759 Typed Transaction Signers | solana-improvement-documents PR #759 | v2 version byte 130, typed signature layout, scheme table (Ed25519 0/0/64, ML-DSA-44 1/1312/2420), entry hashing rule |
+| SIMD-0759 Typed Transaction Signers | solana-improvement-documents PR #759, merged; head `cf1532e6`, merge commit `74c50984`. | v2 version byte 130, typed signature layout, scheme table (Ed25519 0/0/64, ML-DSA-44 1/1312/2420), entry hashing rule |
 | SIMD-0791 | PR #791, commit `000fcbea` | shared v1/v2 limit 8,192 -> 12,288, legacy/v0 stays 1,232, conformance rows, 8,554 / 8,555-byte message cases |
 | SIMD-0792 | PR #792, commit `80451e89` | one leaf per transaction, `sha256(0x00 \|\| message_hash)`, message hash = `blake3("solana-tx-message-v1" \|\| message)` |
 | agave-transaction-view | 10.1.0 @ `c166a83a` | little-endian byte order, config mask checks, cross-check decoder |

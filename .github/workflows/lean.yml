@@ -1,0 +1,38 @@
+name: lean
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pinned Lean toolchain
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: lake build
+        run: lake build
+
+      - name: Conformance vectors
+        run: |
+          cp vectors/conformance.json "$RUNNER_TEMP/conformance.committed.json"
+          lake exe txv2-vectors
+          cmp vectors/conformance.json "$RUNNER_TEMP/conformance.committed.json"
+
+      - name: Axiom audit
+        run: |
+          lake env lean Audit.lean | tee audit.txt
+          if grep -q sorryAx audit.txt; then echo "sorryAx found"; exit 1; fi
+          checked=$(grep -cE "depends on axioms|does not depend on any axioms" audit.txt)
+          declared=$(grep -hoE "^[[:space:]]*(theorem|lemma)[[:space:]]" TxV2Lean/*.lean | wc -l)
+          echo "audit lines: $checked, theorem declarations: $declared"
+          test "$checked" = "$declared"
