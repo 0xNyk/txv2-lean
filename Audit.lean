@@ -50,6 +50,7 @@ import TxV2Lean
 #print axioms TxV2Lean.Simd0791.all_mldsa_length
 #print axioms TxV2Lean.Simd0791.message_length_lower_bound
 #print axioms TxV2Lean.Simd0791.v2_all_mldsa_size_lower_bound
+#print axioms TxV2Lean.Simd0791.v2_all_mldsa_size_eq
 #print axioms TxV2Lean.Simd0791.four_mldsa44_signatures_exceed_12288
 #print axioms TxV2Lean.Simd0791.four_mldsa44_signature_bytes
 #print axioms TxV2Lean.Simd0791.three_mldsa44_signatures_exceed_8192
@@ -61,6 +62,8 @@ import TxV2Lean
 #print axioms TxV2Lean.Simd0791.min_size_lower_bound
 #print axioms TxV2Lean.Simd0791.single_mldsa44_message_room
 #print axioms TxV2Lean.Simd0791.mldsa44_message_room_table
+#print axioms TxV2Lean.Simd0791.two_mldsa44_fits_8192_iff
+#print axioms TxV2Lean.Simd0791.two_mldsa44_fits_12288_iff
 #print axioms TxV2Lean.Simd0791.legacy_first_byte_rejected
 #print axioms TxV2Lean.Simd0792.leaf_signature_len_ed25519
 #print axioms TxV2Lean.Simd0792.leaf_signature_len_mldsa44

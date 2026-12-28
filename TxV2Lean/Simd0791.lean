@@ -164,6 +164,17 @@ theorem v2_all_mldsa_size_lower_bound (tx : Transaction) (hfmt : tx.format = .v2
   generalize tx.message.numRequiredSignatures = n at *
   omega
 
+/-- Exact serialized size of a v2 transaction whose typed signatures are all
+    ML-DSA-44: the message plus 3,734 bytes per typed signature. -/
+theorem v2_all_mldsa_size_eq (tx : Transaction) (hfmt : tx.format = .v2)
+    (hwf : ∀ s ∈ tx.v2Signatures, s.WF)
+    (hm : ∀ s ∈ tx.v2Signatures, s.scheme = .mldsa44) :
+    txSize tx = (encodeMessage tx.message).length + 3734 * tx.v2Signatures.length := by
+  have hsize : txSize tx = (encodeMessage tx.message).length +
+      ((tx.v2Signatures.map encodeTypedSig).flatten).length := by
+    simp [txSize, encodeTransaction, encodeSignatures, hfmt]
+  rw [hsize, all_mldsa_length tx.v2Signatures hwf hm]
+
 /-! ## ML-DSA-44 signer-count thresholds -/
 
 /-- Signature bytes alone: four ML-DSA-44 typed signatures exceed 12,288. -/
@@ -241,6 +252,28 @@ theorem single_mldsa44_message_room :
 theorem mldsa44_message_room_table :
     maxMessageForMldsa 12288 2 = 4820 ∧ maxMessageForMldsa 12288 3 = 1086 ∧
     maxMessageForMldsa 8192 2 = 724 := by decide
+
+/-- Two ML-DSA-44 signers, 8,192-byte limit (SIMD-0791 inactive): the transaction
+    fits exactly when its message is at most 724 bytes. -/
+theorem two_mldsa44_fits_8192_iff (tx : Transaction) (hfmt : tx.format = .v2)
+    (hcount : tx.v2Signatures.length = tx.message.numRequiredSignatures)
+    (hwf : ∀ s ∈ tx.v2Signatures, s.WF)
+    (hm : ∀ s ∈ tx.v2Signatures, s.scheme = .mldsa44)
+    (htwo : tx.message.numRequiredSignatures = 2) :
+    txSize tx ≤ 8192 ↔ (encodeMessage tx.message).length ≤ 724 := by
+  rw [v2_all_mldsa_size_eq tx hfmt hwf hm, hcount, htwo]
+  omega
+
+/-- Two ML-DSA-44 signers, 12,288-byte limit (SIMD-0791 active): the transaction
+    fits exactly when its message is at most 4,820 bytes. -/
+theorem two_mldsa44_fits_12288_iff (tx : Transaction) (hfmt : tx.format = .v2)
+    (hcount : tx.v2Signatures.length = tx.message.numRequiredSignatures)
+    (hwf : ∀ s ∈ tx.v2Signatures, s.WF)
+    (hm : ∀ s ∈ tx.v2Signatures, s.scheme = .mldsa44)
+    (htwo : tx.message.numRequiredSignatures = 2) :
+    txSize tx ≤ 12288 ↔ (encodeMessage tx.message).length ≤ 4820 := by
+  rw [v2_all_mldsa_size_eq tx hfmt hwf hm, hcount, htwo]
+  omega
 
 /-! ## Legacy / v0 compact-u16 signature count is not a v1/v2 concern -/
 
