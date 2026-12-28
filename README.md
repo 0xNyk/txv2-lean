@@ -16,9 +16,9 @@ Lean 4 model of the Solana transaction v1 ([SIMD-0385](https://github.com/solana
 | --- | --- |
 | Toolchain | Lean 4.36.0, pinned in `lean-toolchain`. No Mathlib, no dependencies |
 | `lake build` | succeeds, 0 warnings |
-| Theorems | 79: 35 in `Format.lean`, 27 in `Simd0791.lean`, 17 in `Simd0792.lean` |
+| Theorems | 82: 35 in `Format.lean`, 30 in `Simd0791.lean`, 17 in `Simd0792.lean` |
 | `sorry` | 0 |
-| `#print axioms` (`Audit.lean`, covers all 79) | 32 depend on no axioms; 9 on `propext`; 19 on `propext`, `Quot.sound`; 19 on `propext`, `Classical.choice`, `Quot.sound`. No `sorryAx`, no custom axioms |
+| `#print axioms` (`Audit.lean`, covers all 82) | 32 depend on no axioms; 9 on `propext`; 20 on `propext`, `Quot.sound`; 21 on `propext`, `Classical.choice`, `Quot.sound`. No `sorryAx`, no custom axioms |
 | Conformance vectors | 55 in `vectors/conformance.json`, all match their expected outcome; reruns are byte-identical |
 
 Reproduce:
@@ -26,7 +26,7 @@ Reproduce:
 ```bash
 lake build                 # 0 warnings
 lake exe txv2-vectors      # writes vectors/conformance.json; fails if any vector misses its expected outcome
-lake env lean Audit.lean   # #print axioms for all 79 theorems
+lake env lean Audit.lean   # #print axioms for all 82 theorems
 ```
 
 | Area | What is proved | Key theorems |
@@ -34,6 +34,7 @@ lake env lean Audit.lean   # #print axioms for all 79 theorems
 | Wire format | For every well-formed v1 or v2 transaction, `decodeTransaction (encodeTransaction tx) = ok tx` | `decode_encode_transaction` |
 | compact-u16 | Decoding the canonical compact-u16 encoding of any u16 recovers the value (legacy/v0 length prefix only) | `compact_roundtrip` |
 | SIMD-0791 | No v2 transaction with 4+ ML-DSA-44 signers fits in 12,288 bytes; none with 3+ fits in 8,192 bytes | `no_v2_with_four_or_more_mldsa44_fits_12288`, `no_v2_with_three_or_more_mldsa44_fits_8192` |
+| SIMD-0791 | A v2 transaction with two ML-DSA-44 signers fits in 8,192 bytes iff its message is at most 724 bytes, and in 12,288 bytes iff its message is at most 4,820 bytes | `v2_all_mldsa_size_eq`, `two_mldsa44_fits_8192_iff`, `two_mldsa44_fits_12288_iff` |
 | SIMD-0791 | Every row of the SIMD-0791 conformance table, for v1 and v2, SIMD-0791 inactive and active | `conformance_8192`, `conformance_8193`, `conformance_12288`, `conformance_12289`, `conformance_legacy_v0` |
 | SIMD-0792 | Exactly one entry leaf per transaction, and every leaf preimage is 33 bytes | `one_leaf_per_transaction`, `new_leaf_bytes_constant` |
 
@@ -85,7 +86,7 @@ Lean (toolchain pinned in `lean-toolchain`):
 ```bash
 lake build                 # 0 warnings
 lake exe txv2-vectors      # writes vectors/conformance.json; fails if any vector misses its expected outcome
-lake env lean Audit.lean   # #print axioms for all 79 theorems
+lake env lean Audit.lean   # #print axioms for all 82 theorems
 ```
 
 Differential run (needs git, a C compiler, Rust >= 1.98.1 and Node >= 22):
@@ -150,7 +151,7 @@ Typed signature sizes: Ed25519 `1 + 64 = 65`; ML-DSA-44 `1 + 1 + 1,312 + 2,420 =
 
 ## Theorems
 
-All 79 theorems are listed with their `#print axioms` output in `verify.log`. None uses `sorryAx` or a custom axiom. 32 depend on no axioms; the rest use only Lean's standard `propext`, `Quot.sound`, and in some cases `Classical.choice`.
+All 82 theorems are listed with their `#print axioms` output in `verify.log`. None uses `sorryAx` or a custom axiom. 32 depend on no axioms; the rest use only Lean's standard `propext`, `Quot.sound`, and in some cases `Classical.choice`.
 
 ### Format.lean
 - `readBytes_append`, `readBytes_length`, `readBytes_split`: fixed-length reads.
@@ -169,14 +170,17 @@ All 79 theorems are listed with their `#print axioms` output in `verify.log`. No
 - `typed_signatures_length`, `all_mldsa_length`: serialized typed-signature bytes.
 - `message_length_lower_bound`: message >= 42 + 32 * NumAddresses.
 - `v2_all_mldsa_size_lower_bound`: an all-ML-DSA-44 v2 transaction has size >= 42 + 3,766 n.
+- `v2_all_mldsa_size_eq`: an all-ML-DSA-44 v2 transaction has size = message length + 3,734 * signature count.
 - `four_mldsa44_signature_bytes`: 4 * 3,734 = 14,936. `four_mldsa44_signatures_exceed_12288`.
 - `no_v2_with_four_or_more_mldsa44_fits_12288`: no v2 transaction with 4+ ML-DSA-44 signers fits in 12,288 bytes.
 - `three_mldsa44_signature_bytes`: 3 * 3,734 = 11,202. `no_v2_with_three_or_more_mldsa44_fits_8192`.
 - `min_sizes_1_2_3_4`, `min_size_lower_bound`: minimum sizes 3,808 / 7,574 / 11,340 / 15,106 for 1..4 ML-DSA-44 signers (zero instructions).
 - `single_mldsa44_message_room`: 12,288 - 3,734 = 8,554 and 8,192 - 3,734 = 4,458. `mldsa44_message_room_table`: 2 signers leave 4,820 (12,288) or 724 (8,192); 3 signers leave 1,086 (12,288).
+- `two_mldsa44_fits_8192_iff`: a v2 transaction with 2 ML-DSA-44 signers has size <= 8,192 iff its message length is <= 724.
+- `two_mldsa44_fits_12288_iff`: a v2 transaction with 2 ML-DSA-44 signers has size <= 12,288 iff its message length is <= 4,820.
 - `legacy_first_byte_rejected`.
 
-The lower-bound theorems assume the SIMD-0385 structural rules that the address list length equals NumAddresses, addresses are 32 bytes, the lifetime specifier is 32 bytes, NumAddresses >= required signatures, the signature count equals required signatures, and every typed signature is well-formed ML-DSA-44.
+The lower-bound theorems assume the SIMD-0385 structural rules that the address list length equals NumAddresses, addresses are 32 bytes, the lifetime specifier is 32 bytes, NumAddresses >= required signatures, the signature count equals required signatures, and every typed signature is well-formed ML-DSA-44. The exact-size equation `v2_all_mldsa_size_eq` needs only a v2 format and well-formed ML-DSA-44 typed signatures. The two-signer iff theorems also require that the signature count equals the required-signature count and that this count is 2.
 
 ### Simd0792.lean
 - `leaf_signature_len_ed25519 = 64`, `leaf_signature_len_mldsa44 = 2420`: SIMD-0759 entry hashing commits only to the `signature` field.

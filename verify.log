@@ -1,20 +1,20 @@
 txv2-lean verification log
-updated: 2026-12-27 08:15 CET
+updated: 2026-12-28 12:35 UTC
 toolchain: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 
 == lake clean && lake build ==
-✔ [2/20] Built TxV2Lean.Format (7.0s)
-✔ [4/20] Built TxV2Lean.Simd0792 (497ms)
-✔ [6/20] Built TxV2Lean.Simd0792:c.o (193ms)
-✔ [7/20] Built TxV2Lean.Simd0791 (768ms)
-✔ [9/20] Built TxV2Lean.Simd0791:c.o (129ms)
-✔ [10/20] Built TxV2Lean.Format:c.o (1.8s)
-✔ [11/20] Built TxV2Lean.Vectors (2.0s)
-✔ [13/20] Built TxV2Lean (298ms)
-✔ [16/20] Built Main (301ms)
-✔ [18/20] Built Main:c.o (57ms)
-✔ [19/20] Built TxV2Lean.Vectors:c.o (1.0s)
-✔ [20/20] Built «txv2-vectors»:exe (1.3s)
+✔ [2/20] Built TxV2Lean.Format (11s)
+✔ [4/20] Built TxV2Lean.Simd0792 (4.8s)
+✔ [6/20] Built TxV2Lean.Simd0791 (5.3s)
+✔ [8/20] Built TxV2Lean.Simd0791:c.o (243ms)
+✔ [9/20] Built TxV2Lean.Simd0792:c.o (971ms)
+✔ [10/20] Built TxV2Lean.Format:c.o (8.3s)
+✔ [11/20] Built TxV2Lean.Vectors (8.3s)
+✔ [13/20] Built TxV2Lean (703ms)
+✔ [16/20] Built Main (711ms)
+✔ [18/20] Built Main:c.o (101ms)
+✔ [19/20] Built TxV2Lean.Vectors:c.o (2.6s)
+✔ [20/20] Built «txv2-vectors»:exe (898ms)
 Build completed successfully (20 jobs).
 warning count: 0
 lake build exit: 0
@@ -136,6 +136,7 @@ txv2-vectors exit: 0
 'TxV2Lean.Simd0791.all_mldsa_length' depends on axioms: [propext, Quot.sound]
 'TxV2Lean.Simd0791.message_length_lower_bound' depends on axioms: [propext, Quot.sound]
 'TxV2Lean.Simd0791.v2_all_mldsa_size_lower_bound' depends on axioms: [propext, Quot.sound]
+'TxV2Lean.Simd0791.v2_all_mldsa_size_eq' depends on axioms: [propext, Quot.sound]
 'TxV2Lean.Simd0791.four_mldsa44_signatures_exceed_12288' does not depend on any axioms
 'TxV2Lean.Simd0791.four_mldsa44_signature_bytes' does not depend on any axioms
 'TxV2Lean.Simd0791.three_mldsa44_signatures_exceed_8192' does not depend on any axioms
@@ -147,6 +148,8 @@ txv2-vectors exit: 0
 'TxV2Lean.Simd0791.min_size_lower_bound' depends on axioms: [propext, Quot.sound]
 'TxV2Lean.Simd0791.single_mldsa44_message_room' does not depend on any axioms
 'TxV2Lean.Simd0791.mldsa44_message_room_table' does not depend on any axioms
+'TxV2Lean.Simd0791.two_mldsa44_fits_8192_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TxV2Lean.Simd0791.two_mldsa44_fits_12288_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TxV2Lean.Simd0791.legacy_first_byte_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TxV2Lean.Simd0792.leaf_signature_len_ed25519' depends on axioms: [propext]
 'TxV2Lean.Simd0792.leaf_signature_len_mldsa44' depends on axioms: [propext]
@@ -166,7 +169,7 @@ txv2-vectors exit: 0
 'TxV2Lean.Simd0792.delta_mldsa44' depends on axioms: [propext, Quot.sound]
 'TxV2Lean.Simd0792.reviewer_example_four_leaves_to_three' depends on axioms: [propext]
 axiom audit exit: 0
-theorems audited: 79; no axioms: 32; sorryAx: 0
+theorems audited: 82; no axioms: 32; sorryAx: 0
 
 == Agave cross-check (agave-transaction-view 10.1.0 @ c166a83a) ==
 agree    hdr-v1-minimal bytes=174 lean=parse:ok sanitize:ok | rust unsanitized=ok sanitized=ok version=V1 sigs=1 msg_len=110
